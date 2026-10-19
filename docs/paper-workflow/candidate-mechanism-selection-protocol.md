@@ -8,18 +8,20 @@
 
 ## §1 Closed mechanism vocabulary (no free association)
 
-Candidate mechanisms can only be composed from the **8 implemented primitives** below. Any "new mechanism" that cannot map to an existing switch belongs to the **to-be-implemented components** list, not the candidate pool.
+Candidate mechanisms can only be composed from the primitives below. **7 are implemented in the shipped kernel; P8 (delay) is NOT — it is a proposed code extension.** Any "new mechanism" that cannot map to an existing switch belongs to the **to-be-implemented components** list, not the candidate pool.
 
-| Primitive | Biological meaning | CERPS landing (implemented) |
-|---|---|---|
-| **P1** niche feedback | niche signal regulates proliferation | `rates.beta_SC = β0·θ/(θ+Q)` |
-| **P2** cycle driver | cell cycle / oscillation | external `a_tf` periodic term |
-| **P3** component dilution | division partitioning noise | `DivisionConfig.alpha` |
-| **P4** quorum sensing | density dependence | local `rho` coupling |
-| **P5** state inheritance | epigenetic | `epigenetics` + `div_count` |
-| **P6** non-Markovian memory | history dependence | `MemoryConfig` (implemented) |
-| **P7** spatial coupling | paracrine / contact inhibition | `space.paracrine` (implemented) |
-| **P8** feedback delay | delayed feedback | `RatesConfig.delay_steps` (implemented) |
+> **API correction.** The "CERPS landing" column uses the **real** parameter names from `cerps_model/src/cerps.py` (consumed by `run_cerps(**params)`). Earlier class names (`CERPSConfig`, `GRNConfig`, `RatesConfig`, `MemoryConfig`, `EpiConfig`, `DivisionConfig`, `SpaceConfig`, `delay_steps`) do **not** exist in the code. `legacy_config()` (in the `cerps_sbi` adapter) returns the calibrated anchor = `CERPS_DEFAULTS` + locked spatial `BASE`.
+
+| Primitive | Biological meaning | CERPS landing (real param) | Status |
+|---|---|---|---|
+| **P1** niche feedback | niche signal regulates proliferation | `h_ref_S` / `rho_S` / `KS` / `hS` (S-block) | implemented |
+| **P2** cycle driver | cell cycle / oscillation | `beta0` / `kappa0` / `tau0` / `h_term` (continuous proliferation) | implemented; periodic forcing = proposed |
+| **P3** component dilution | division partitioning noise | `s_part` (expression partitioning at mitosis) | implemented |
+| **P4** quorum sensing | density dependence | `crowding` (local occupancy cap) | implemented (coarse) |
+| **P5** state inheritance | epigenetic | `u` + `k_maint` + `w_u` + `D_u` | implemented |
+| **P6** non-Markovian memory | history dependence | `epa` accumulator gated by `kappa_a` (+ `div_death_age`) | implemented (as age gate) |
+| **P7** spatial coupling | paracrine / contact inhibition | `grid` / `L` / `motil` / `crowding` + diffusing `S` | implemented |
+| **P8** feedback delay | delayed feedback | — (no `delay_steps` in code) | **NOT implemented — proposed extension** |
 
 ---
 

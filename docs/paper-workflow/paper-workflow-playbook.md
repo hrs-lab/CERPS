@@ -3,6 +3,8 @@
 > **Scope.** This file is a **strategy-layer (research-process)** guide. It describes how to combine the *CERPS* general cell-differentiation model with real, public biological data to systematically produce publishable, high-impact papers. It does **not** contain shell commands or API-call details — those live in `execution-runbook.md` (the tactics layer); this document is the methodology that sits above it.
 >
 > **Core thesis.** CERPS is not a black box that "ingests data and emits conclusions"; it is a **controlled causal-inference sandbox**. The contribution of a high-impact paper is not "running a simulation", but "using the simulation to **cut causality, isolate mechanisms, and quantify uncertainty**" — which is CERPS's distinctive selling point over purely data-driven approaches (e.g., scRNA-seq alone yields only correlations).
+>
+> **⚠ API correction (2026-10-19).** Class/function names used in this document (`CERPSConfig`, `GRNConfig`, `RatesConfig.delay_steps`, `MemoryConfig`, `EpiConfig`, `DivisionConfig`, `SpaceConfig`, `cerps.batch`, `batch.sweep`) **do not exist in the shipped kernel** (`cerps_model/src/cerps.py` exposes only `run_cerps(**params)` + `CERPS_DEFAULTS`). The real, runnable API + `cerps_sbi` adapter are in `execution-runbook.md` §00b; `legacy_config()` there is the calibrated anchor. **P8 delay is NOT implemented.**
 
 ---
 

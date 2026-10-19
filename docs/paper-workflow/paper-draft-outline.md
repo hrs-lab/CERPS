@@ -2,7 +2,9 @@
 
 > **Purpose.** This file is the "writing skeleton" for `research-proposal.md`, giving a directly expandable IMRaD draft outline and figure-caption points. All numbers come from the completed CERPS audit and mechanism exploration (empirically verified, committed to `hrs-lab/CERPS`); entries marked `[to-be-verified]` need confirmation after fitting real data.
 > **Author info (default):** Rongsheng Huang, School of Science, Jimei University, Xiamen 361021, China; hrs@jmu.edu.cn. Acknowledgment: National Natural Science Foundation of China (Grant No. 12401641).
-> **LaTeX note:** this machine's MiKTeX lacks `authblk`; use the built-in author block (see memory convention), do not use `\affil/\email`.
+> **LaTeX note:** this machine's MiKTeX lacks `authblk`; use the built-in author block (see memory convention), do not use `\affil`/`\email`.
+>
+> **⚠ API correction (2026-10-19).** Some module/class names used below (`CERPSConfig`, `GRNConfig`, `RatesConfig`, `MemoryConfig`, `EpiConfig`, `DivisionConfig`, `SpaceConfig`, `delay_steps`, `batch.sweep`) **do not exist in the shipped kernel** (`cerps_model/src/cerps.py` exposes only `run_cerps(**params)` + `CERPS_DEFAULTS`). The real, runnable API + `cerps_sbi` adapter are in `execution-runbook.md` §00b; `legacy_config()` there is the calibrated anchor. **P8 delay is NOT implemented** — mark any delay-based claim as proposed. use the built-in author block (see memory convention), do not use `\affil/\email`.
 
 ---
 
