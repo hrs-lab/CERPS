@@ -16,6 +16,8 @@ shell/Python, API calls).
 | `adversarial-literature-review-protocol.md` | Stage-1 DoD gate | Search queries + exclusion checklist (personal red lines + CERPS/HSC domain priors) + novelty decision matrix. |
 | `candidate-mechanism-selection-protocol.md` | Mechanism nomination | Closed primitive vocabulary P1–P8, data→primitive mapping, two-primitive composition, triple scoring, adversarial gate, AI-assistant role. |
 | `paper-draft-outline.md` | IMRaD skeleton | Title candidates, Abstract, H1–H4, Methods, Results, Discussion, 7-figure captions, Supplementary, to-close list. |
+| `candidate_register.md` | §8 populated | **Real-data-backed candidate list** (C1–C4) with GSE81682/GSE89433/GSE53359/GSE96772/CARLIN/RNA-velocity evidence, falsifiable H sentences, triple scoring, priority ranking. |
+| `novelty_register.md` | Stage-1 gate output | **Adversarial-review results** (real searches, 2026-10-19): claim inventory, personal red lines (Bokes 2012 / Jia 2018 / Wu–Grima–Jia 2025–26), domain priors, verdicts ⚪🟡🟠🔴, follow-up full-text reads. |
 
 ## Core thesis
 
@@ -28,10 +30,12 @@ hypothesis — their coupling is the selling point.
 ## How to use
 
 1. Start with `paper-workflow-playbook.md` for the seven-stage logic.
-2. Before any novelty claim, run `adversarial-literature-review-protocol.md`.
-3. To select which mechanisms to test, follow `candidate-mechanism-selection-protocol.md`.
+2. Before any novelty claim, run `adversarial-literature-review-protocol.md`, then record results in `novelty_register.md`.
+3. To select which mechanisms to test, follow `candidate-mechanism-selection-protocol.md`; the populated output lives in `candidate_register.md`.
 4. For the HSC demonstration design, see `research-proposal.md`; for the writing skeleton, `paper-draft-outline.md`.
 5. For execution, follow `execution-runbook.md`.
+
+> **Data-backed status (2026-10-19).** `candidate_register.md` and `novelty_register.md` are the first *real-evidence* deliverables: candidates C1–C4 are tied to specific GEO accessions / CARLIN / RNA velocity, and the adversarial gate found **no 🔴 scooping and no un-argued 🟠** — all claims are 🟡 (adjacent, controllable) or ⚪. Simulation `[to-be-verified]` items remain before submission.
 
 ## Honest boundaries (must appear in the paper's Limitations)
 

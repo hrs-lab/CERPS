@@ -121,9 +121,12 @@ The following are actions I can **actually execute** in this process (distinguis
 
 > C4 (repression) is novel and data-strong, but the audit shows its "all-on = stemness" metaphor is refuted — so it becomes a **control / negative finding**, not a mechanism candidate.
 
+> **This §8 placeholder is superseded by the real-evidence `candidate_register.md`** (populated 2026-10-19 with GSE81682/GSE89433/GSE53359/GSE96772/CARLIN/RNA-velocity findings and triple-scored priorities). The table above is retained for protocol illustration only.
+
 ---
 
 ## §9 Outputs
-- `candidate_register.md`: candidate-mechanism register (§4 matrix + §5 gate + §8 example);
+- `candidate_register.md`: the **real-data-populated** candidate-mechanism register (§2 map + §4 matrix + §8 example, with GEO/CARLIN evidence);
+- `novelty_register.md`: the adversarial-gate output for every candidate (verdicts ⚪🟡🟠🔴, red-line handling);
 - each pooled candidate maps to one H sentence (into the draft outline);
 - build-task list for any unimplemented primitive (if present).
