@@ -77,7 +77,8 @@ No 🔴 (substantive scooping) or un-argued 🟠 entries were found → all four
 - [x] C2: verification sweep DONE over `kappa_a ∈ {0.0, 0.03, 0.15}` (P6 memory-of-age); `term_death`, `N_final`, u-spread measured.
 - [x] C3: verification sweep DONE over `s_part ∈ {0.0, 0.06, 0.15}` (P3 partitioning); std(GATA1/SPI1) and lineage-bias spread measured.
 - [x] C4: verification sweep DONE over GRN cross-repression `b ∈ {(0.3,0.3,1.2,1.2),(1,1,1.2,1.2),(3,3,1.2,1.2)}`; attractor fractions (G-only / P-only / both-on) quantified from snapshots.
-- [ ] **Promote to production:** re-run the same axes at **T=4000, N=600, seeds (3,11,21)** and require the hold-out 2-Wasserstein / PPC pass before any `[to-be-verified]`→`[derived]` upgrade. Verification numbers below use T=1500, N=200, seeds (3,11) and are semi-quantitative anchors, not the publication threshold.
+- [~] **Promote to production — IN PROGRESS.** Re-run the same axes at **T=4000, N=600, seeds (3,11,21)**; raw output will be `results/candidate_sweep_v2.json` and will supersede §7 once complete. A hold-out 2-Wasserstein / PPC pass is still required before ANY upgrade beyond the sweep-verified level. Numbers currently in §7 use T=1500, N=200, seeds (3,11) and are semi-quantitative anchors, not the publication threshold.
+- [x] **Calibration (Runbook §04) attempted → NON-CONVERGENT.** ABC-SMC against Paul 2015 stalls at ε≈4.17 with **acceptance 0**; the saved posterior is **10 edge-collapsed particles**. There is **no identifiable posterior**, so candidates are **not** upgraded to `[derived]` — see `calibration-report.md`. The ABC still contributes *relative* model comparison (`full` < `noGate` < `noNicheRef` in distance), which independently supports the C1 niche and C2 epigenetic-gating mechanisms.
 
 ---
 
@@ -136,4 +137,5 @@ No 🔴 (substantive scooping) or un-argued 🟠 entries were found → all four
 - **Continuous mode ≠ legacy** — all mechanism comparisons use the same-family classification anchored on `legacy_config()`.
 - CERPS is **semi-quantitative / mechanism-screening**, not a molecular-resolution predictor.
 - **No native parameter inversion** — calibration depends on the external `cerps-sbi` wrapper.
+- **No identifiable calibration posterior** — ABC-SMC against Paul 2015 does **not** converge (acceptance 0, 10-particle edge-collapsed posterior; see `calibration-report.md`). All candidate effects must therefore be reported **relative to the legacy anchor**, never as absolute calibrated levels.
 - **Non-bit-level reproducibility** — record `numba`/`numpy` versions.

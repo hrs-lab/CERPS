@@ -18,6 +18,7 @@ shell/Python, API calls).
 | `paper-draft-outline.md` | IMRaD skeleton | Title candidates, Abstract, H1–H4, Methods, Results, Discussion, 7-figure captions, Supplementary, to-close list. |
 | `candidate_register.md` | §8 populated | **Real-data-backed candidate list** (C1–C4) with GSE81682/GSE89433/GSE53359/GSE96772/CARLIN/RNA-velocity evidence, falsifiable H sentences, triple scoring, priority ranking. |
 | `novelty_register.md` | Stage-1 gate output | **Adversarial-review results** (real searches, 2026-10-19): claim inventory, personal red lines (Bokes 2012 / Jia 2018 / Wu–Grima–Jia 2025–26), domain priors, verdicts ⚪🟡🟠🔴, follow-up full-text reads. |
+| `calibration-report.md` | Calibration (Runbook §04) | ABC-SMC against Paul 2015 / Buenrostro 2018: **non-convergent** (accept=0, 10-particle edge-collapsed posterior, ε floor ~4.17); relative model comparison still supports niche + gating. Honest identifiability limitation. |
 
 ## Core thesis
 
