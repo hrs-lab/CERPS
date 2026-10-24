@@ -63,11 +63,11 @@ python examples/example_3d_spatial.py            # 3D spheroid + paracrine
 python tests/test_cerps.py                       # 61 tests (all pass)
 python tests/test_audit_fixes.py                 # 93 audit-fix tests
 python tests/test_audit_2026_10_21.py            # 19 tests (2026-10-21 audit)
-python tests/test_audit_ranges.py                # 18 range-scan tests (audit §8)
+python tests/test_audit_ranges.py                # 20 range-scan tests (audit §8)
 python tests/test_m2_generalisation.py           # V1-V7 proposal-layer checks
 # every file above runs standalone; python -m pytest tests/ collects the
-# 69 pytest-style cases (the two harness files expose 13/12 of their
-# 61/93 checks as test_* functions; full 191 via the standalone commands,
+# 71 pytest-style cases (the two harness files expose 13/12 of their
+# 61/93 checks as test_* functions; full 193 via the standalone commands,
 # plus the 7 M2 proposal-layer checks)
 #
 # `pip install -e ".[test,repro]"` then `python -m pytest tests/ -q`
@@ -139,35 +139,57 @@ reproduction/
   results/              generated figures, tables, batch data
 tests/                  test suites (test_cerps.py 61, test_audit_fixes.py
                         93, test_audit_2026_10_21.py 19,
-                        test_audit_ranges.py 18, test_m2_generalisation.py)
+                        test_audit_ranges.py 20, test_m2_generalisation.py)
 examples/               runnable feature demonstrations
+experiments/            one-off mechanism sweeps (e.g. the C1 delay sweep)
+results/                archived sweep outputs (candidate_sweep_v1/v2.json)
 docs/
   model_spec.md         full mathematical specification
   literature_review.md  survey motivating every design choice
   protocol_notes.md     paper-vs-code protocol differences
   validation_report.md  reproduction validation report
   verification_2026-10-23.md  multi-axis cross-verification of this repo
+  verification_2026-10-25.md  second independent pass (recomputation,
+                        hill() underflow guard, count/CI-state corrections)
   audit_2026-10-19.md   log of the fixes applied after the code audit
   audit_2026-10-21.md   deep audit: degenerate-limit exactness, new switches
   validity_matrix.md    mechanism x regime x switches x bias lookup table
   paper-workflow/       methodology set for turning CERPS into a paper
 cerps_sbi/              adapter over the external CERPS_complete_package
                         kernel (needs $CERPS_SRC / $CERPS_PKG; see its README)
-.github/workflows/      CI definition (see the note below -- must be committed
-                        once by the repository owner)
+.github/workflows/      CI definition (see the note below)
 CONTRIBUTING.md         branch policy (main only) and contribution rules
 pyproject.toml          packaging metadata (`pip install -e ".[test,repro]"`)
 ```
 
-> **Note on the CI file.**  `.github/workflows/tests.yml` exists in the
+> **Note on the CI file.**  `.github/workflows/tests.yml` is prepared in the
 > working tree of this change but is **not yet in the repository**: GitHub
-> refuses to let a personal access token write under `.github/`
-> (workflow-injection protection), so it has to be added once by the
-> repository owner (web UI *Add file*, or a normal `git push`).  The full
-> content is reproduced in `docs/verification_2026-10-23.md` §6, and the
-> equivalent local commands are in `CONTRIBUTING.md`.
+> refuses workflow-file writes made with a personal access token
+> (workflow-injection protection: the REST API answers `403` for any path
+> under `.github/`), so it has to be added once by the repository owner
+> (web UI *Add file*, or a `git push` from a machine with direct git access
+> to github.com).  The full content is reproduced in
+> `docs/verification_2026-10-23.md` §6, and the equivalent local commands
+> are in `CONTRIBUTING.md`.
 
 ## Changelog
+
+### v1.2.2 (2026-10-25) -- second independent verification pass + hill() guard
+
+A second, fully independent pass (`docs/verification_2026-10-25.md`) re-ran
+the analytic recomputations against the code (31 checks, written from
+scratch against `docs/model_spec.md`, no repo test helper reused) and
+re-cross-checked every documented number against the archived data.  All
+claims held -- Table-3 digits, the C++/Python comparison (7096/176.9 vs
+7159/176.8, max transition-matrix deviation 0.137 pp), the test counts
+(193 standalone / 71 pytest at v1.2.1), the packaging metadata and the
+v1.2.1 portability fixes.  Three corrections were applied:
+
+| id | finding | fix |
+|---|---|---|
+| W1 | `rates.hill` evaluates `v**p/(K**p+v**p)` naively; at `p >~ 1200` both powers underflow (0/0) or `v^p` overflows while `K^p` underflows (inf/inf) -> **NaN**.  Unreachable with any configured switch (`p <= 40`), but a real cliff | guarded form; fast path is bit-identical to the historical formula, plus 2 regression tests (`test_audit_ranges.py` 18 -> 20; suite 191 -> 193, pytest 69 -> 71) |
+| W2 | README claimed `.github/workflows/tests.yml` "exists in the working tree", but the file was absent; the CI content survived only inside `docs/verification_2026-10-23.md` §6 | workflow file (re)created in the working tree from §6 with corrected counts; the note now states the PAT block accurately |
+| W3 | repository layout omitted `experiments/` and `results/` | both added to the layout |
 
 ### v1.2.1 (2026-10-23) -- multi-axis cross-verification + single-branch policy
 

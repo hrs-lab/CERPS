@@ -46,7 +46,33 @@ import numpy as np
 
 
 def hill(v, K, p):
-    return v ** p / (K ** p + v ** p)
+    """Steep Hill switch ``H_S(v) = v^p / (K^p + v^p)``.
+
+    The fast path is the naive ratio (bit-identical to the historical
+    formula).  It only breaks down at extreme exponents, where IEEE-754
+    gives the mathematically wrong answer: both powers underflow to zero
+    (``p >~ 1200`` with ``K <= 1``) and the ratio is 0/0 = NaN, or ``v > 1``
+    makes ``v^p`` overflow to +inf while ``K^p`` underflows, giving
+    inf/inf = NaN.  In those regimes the algebraically equivalent form
+    ``1 / (1 + (K/v)^p)`` is used instead, which cannot divide by zero
+    (``(K/v)^p >= 1`` overflows to +inf and gives 0, ``< 1`` gives 1).
+    Every configured switch uses ``p <= 40``, so the guard is inert in
+    practice -- it removes a reachability cliff, not a live defect (found
+    by the 2026-10-25 independent verification pass).
+    """
+    vp = np.power(v, p)
+    kp = np.power(K, p)
+    denom = kp + vp
+    ok = (denom > 0.0) & np.isfinite(denom)
+    ratio = np.divide(vp, denom, out=np.ones_like(np.asarray(vp, float)),
+                      where=ok)
+    if not np.all(ok):
+        vv = np.broadcast_to(np.asarray(v, float), np.shape(ratio))
+        KK = np.broadcast_to(np.asarray(K, float), np.shape(ratio))
+        with np.errstate(over="ignore"):
+            # (K/v)^p >= 1 overflowing to +inf is the intended 0-limit
+            ratio = np.where(ok, ratio, 1.0 / (1.0 + np.power(KK / vv, p)))
+    return ratio
 
 
 def resolve_K(cfg_rates, grn):

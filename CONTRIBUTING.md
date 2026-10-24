@@ -51,7 +51,7 @@ visible and reviewable.
 
 ```bash
 pip install -e ".[test,repro]"
-python -m pytest tests/ -q          # 69 pytest cases
+python -m pytest tests/ -q          # 71 pytest cases
 python tests/test_cerps.py           # 61 checks (human-readable report)
 python tests/test_audit_fixes.py     # 93 checks
 python tests/test_audit_2026_10_21.py
