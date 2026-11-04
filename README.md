@@ -77,7 +77,7 @@ python tests/test_m2_generalisation.py           # V1-V7 proposal-layer checks
 # plus the 7 M2 proposal-layer checks and the cerps_idb benchmark cases)
 #
 # `pip install -e ".[test,repro]"` then `python -m pytest tests/ -q`
-# is the CI-equivalent run; the workflow is .github/workflows/tests.yml.
+# is the CI-equivalent run; the workflow template is docs/ci/tests.yml.
 
 # --- batch experiments (the experiment layer) -------------------------
 python -c "
@@ -169,14 +169,21 @@ docs/
 cerps_idb/              identifiability benchmark (g, m*, O_min) + archived runs
 cerps_sbi/              adapter over the external CERPS_complete_package
                         kernel (needs $CERPS_SRC / $CERPS_PKG; see its README)
-.github/workflows/      CI definition (pytest + standalone harnesses)
+docs/ci/                CI workflow template (see the note below)
 CONTRIBUTING.md         branch policy (main only) and contribution rules
 pyproject.toml          packaging metadata (`pip install -e ".[test,repro]"`)
 ```
 
-> **CI.** `.github/workflows/tests.yml` is tracked in the repository as of
-> v1.3.0 (resolves changelog item W2). The historical content is still in
-> `docs/verification_2026-10-23.md` §6; the equivalent local commands are in
+> **CI.** The workflow definition is kept at `docs/ci/tests.yml`; it is the
+> CI-equivalent run. It is deliberately **not** installed under
+> `.github/workflows/`: the fine-grained PAT used for the v1.3.0 push lacks
+> the `workflow` scope, so GitHub rejects any ref update that creates or
+> changes a workflow file (`refusing to allow a Personal Access Token to
+> create or update workflow ... without workflow scope`). To activate CI, a
+> repository owner can copy `docs/ci/tests.yml` to
+> `.github/workflows/tests.yml` via the web UI, or push that single file with
+> a token holding *Workflows: read and write*. The content is also reproduced
+> in `docs/verification_2026-10-23.md` §6; local commands are in
 > `CONTRIBUTING.md`.
 
 ## Changelog
@@ -204,9 +211,11 @@ Every piece of work that had accumulated outside the repository is now on `main`
 * **Recovered** the independent 2026-10-21 model / cross-validation audit
   (`docs/audit_2026-10-21_model_and_xval.md`) that existed only in a local
   clone and shares no content with `docs/audit_2026-10-21.md`.
-* **CI / hygiene.** `.github/workflows/tests.yml` is finally tracked;
-  `.gitattributes` fixes three files that had been committed with CRLF;
-  machine-specific paths in the `cerps_idb` runbooks are gone.
+* **CI / hygiene.** The CI definition is preserved as `docs/ci/tests.yml`
+  (installing it under `.github/workflows/` remains blocked by the token's
+  missing `workflow` scope, see the note above, so changelog item W2 stays
+  open); `.gitattributes` fixes three files that had been committed with
+  CRLF; machine-specific paths in the `cerps_idb` runbooks are gone.
 
 > **Branch-creation enforcement is still pending.** The repository ruleset
 > specified in `CONTRIBUTING.md` could not be created by the available

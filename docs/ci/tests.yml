@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest (76 cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install -U pip
+          python -m pip install -e ".[test,repro]" || \
+            python -m pip install numpy scipy pytest
+      - name: Run the pytest suite
+        run: python -m pytest tests/ -q
+      - name: Import the package (adapter optional)
+        run: |
+          python -c "import cerps; print('cerps', cerps.__version__)"
+
+  standalone-harness:
+    name: standalone harness files (193 checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install -U pip
+          python -m pip install -e ".[test,repro]" || \
+            python -m pip install numpy scipy pytest numba matplotlib
+      - name: test_cerps.py
+        run: python tests/test_cerps.py
+      - name: test_audit_fixes.py
+        run: python tests/test_audit_fixes.py
+      - name: test_audit_2026_10_21.py
+        run: python tests/test_audit_2026_10_21.py
+      - name: test_audit_ranges.py
+        run: python tests/test_audit_ranges.py
+      - name: test_m2_generalisation.py
+        run: python tests/test_m2_generalisation.py
