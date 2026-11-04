@@ -16,7 +16,14 @@
 ---
 
 ## Abstract (skeleton, ~250 words)
-Single-cell atlases have mapped the **correlational structure** of lineage differentiation, yet the **causal mechanisms** remain without controlled isolation. We propose an integration framework: using the general cell-differentiation model **CERPS** as a causal sandbox, calibrated with public scRNA/scATAC/lineage data and anchored on the `legacy` mode calibrated against published work, we systematically dissect the core mechanisms of HSC myeloid/lymphoid differentiation. Through controlled in-silico perturbations and simulation-based inference (SBI), we quantify the **independent contribution** of [GRN topology / signaling-pathway delay P8 / epigenetic memory P6] to fate decisions (H1–H4). Key findings: a purely mutual-repression network **cannot** robustly reproduce the "all-on = stemness" metaphor (single-on state dominant ~93%, all-on only ~0.5–1%, opposite in distribution direction to Duddu 2020) [to-be-verified: corresponding conclusion after real-data fitting]; feedback delay P8 and epigenetic memory P6 respectively explain [X%] / [Y%] of fate shift. This work shows that a forward mechanism model + public data can, under the **semi-quantitative-anchoring** paradigm, upgrade descriptive atlases into testable causal claims. [Limitations in Discussion]
+
+> **Spine reframing (2026-10-31, see `paper-spine-identifiability.md`).** This manuscript's organizing
+> question is promoted to *fate observability*: what can limited observations identify about a mechanistic
+> fate model? Mechanism findings (H1–H4) are retained as identifiability probes. Honesty gate: the
+> empirical calibration failure is **adequacy-dominated** (`calibration-report.md` §2.2), not pure
+> unidentifiability; P5 bounds only the residual.
+
+Single-cell atlases have mapped the **correlational structure** of lineage differentiation, yet the **causal mechanisms** remain without controlled isolation — and, more fundamentally, a single static snapshot can constrain a cell's *state* but not, in general, the *dynamics* that produced it. We therefore ask: given a mechanistic fate model, what can limited single-cell / lineage / time-series observations actually identify? We propose an integration framework: using the general cell-differentiation model **CERPS** as a causal sandbox, calibrated with public scRNA/scATAC/lineage data and anchored on the `legacy` mode calibrated against published work, we systematically dissect the core mechanisms of HSC myeloid/lymphoid differentiation. Through controlled in-silico perturbations and simulation-based inference (SBI), we quantify the **independent contribution** of [GRN topology / signaling-pathway delay P8 / epigenetic memory P6] to fate decisions (H1–H4). **Central result:** calibrating CERPS to Paul 2015 *fails*, and the failure is **adequacy-dominated** (Klf1:Cebpa ratio 6.53 vs 1.50; committed-state Klf1/cycling structurally flat), while the irreducible residual unidentifiability is bounded by a sharp theory (P5: residual ≍ `min{ε m^{-3/2}, m^{-2}}`, detailed-balance → `m^{-4}`). The `cerps_idb` benchmark defines the unidentifiability fraction `g`, the critical moment order `m*`, and the minimal observable set `𝒪_min`. Key findings: a purely mutual-repression network **cannot** robustly reproduce the "all-on = stemness" metaphor (single-on state dominant ~93%, all-on only ~0.5–1%, opposite in distribution direction to Duddu 2020) [to-be-verified: corresponding conclusion after real-data fitting]; feedback delay P8 and epigenetic memory P6 respectively explain [X%] / [Y%] of fate shift. This work shows that a forward mechanism model + public data can, under the **semi-quantitative-anchoring** paradigm, both dissect mechanisms *and* map the observability frontier of fate. [Limitations in Discussion]
 
 ---
 
@@ -56,6 +63,19 @@ Use CERPS to close the tension between "data phenomenon" and "mechanism explanat
 ---
 
 ## 3. Results
+### 3.0 The fate-observability ceiling (Fig 0, NEW headline)
+- **Empirical anchor:** CERPS calibration to Paul 2015 scRNA summary statistics **fails to converge**
+  (ABC-SMC acceptance 0 at ε=4.17; 10-particle edge-collapsed posterior); re-run (2026-10-22, corrected
+  schedule) stalls at ε≈6.6–6.8 — non-convergence confirmed independently.
+- **Decomposition (`g`):** `calibration-report.md` §2.2 shows the floor is **adequacy-dominated** —
+  Klf1:Cebpa lineage ratio (model 6.53 vs target 1.50, 24.8 % of d²) + committed bins (≈43 %);
+  target-construction artefacts only 3.3 % + 1.7 %. → `g` (irreducible fraction) is *small*; the
+  dominant failure is model–data adequacy, not parameter sloppiness.
+- **Theoretical bound (P5):** the residual unidentifiability given landscape + `m` moments is
+  ≍ `min{ε m^{-3/2}, m^{-2}}`, detailed-balance → `m^{-4}`; defines the critical moment order `m*`.
+- **Benchmark (`cerps_idb`):** sweep observable sets; `𝒪_min = {static, lineage}` closes identifiability
+  on the toy (replicate on CERPS). Honest relation: `g_empirical ≥ g_P5_lower_bound`; the gap is adequacy.
+
 ### 3.1 Calibration fidelity (Fig 2)
 CERPS anchor reproduces published steady state; hold-out 2-Wasserstein distance [to-be-verified].
 
@@ -83,6 +103,17 @@ All key claims pass ≥2 independent tests; effect size ≫ seed standard deviat
 ### 4.2 Comparison with existing models
 - vs purely data-driven (trajectory inference): we provide **controlled causal intervention**;
 - vs traditional ODE/ABM: we provide **calibration with public data + SBI posterior**.
+- **vs the "snapshot-sufficiency" school (Schiebinger/Theis OT, 张学工/江瑞 foundation models):** those
+  *assume* static snapshots recover dynamics; we **quantify the residual unidentifiability when they do
+  not** (`g` vs P5 bound) and define `𝒪_min` for recovery — complementary, not competing.
+- **vs the identifiability/minimal-observation school (Doumic/Mischler, structured-population kernels):**
+  our `𝒪_min` is their program instantiated in an epigenetic-inheritance fate model.
+- **vs the FPT/resetting school (Majumdar/Schehr/Roldán/Reuveni):** P5's FPT-*unidentifiability* law is
+  the identifiability sharpening of their FPT literature.
+- **vs the landscape-determines-fate school (Wang/Wolynes):** our `g` measures **how much of the
+  landscape is observable** — a scope correction, not a refutation.
+- **vs epigenetic-inheritance modeling (Peliti):** the non-Markovian inheritance ingredient is exactly
+  what P5's landscape+moments cannot see and what `𝒪_min` must recover; we are descendants.
 
 ### 4.3 Limitations (must write, maps to 2.4)
 - semi-quantitative anchoring, molecular-resolution gap, continuous ≠ legacy, no native inversion, non-bit-level reproducibility.
@@ -95,6 +126,9 @@ All key claims pass ≥2 independent tests; effect size ≫ seed standard deviat
 ---
 
 ## 5. Figure Captions (points)
+- **Fig 0 (NEW):** the observability ceiling — (a) `g`-decomposition bar (adequacy vs irreducible,
+  from `calibration-report.md` §2.2); (b) `𝒪_min` sweep heatmap (static / lineage / time-series /
+  spatial); (c) P5 `m*` curve (residual vs moment order, reversible vs irreversible).
 - **Fig 1:** study pipeline (data → calibration → perturbation → statistics → paper).
 - **Fig 2:** data integration and calibration fit (left: scRNA UMAP anchored genes; right: CERPS vs published steady state).
 - **Fig 3:** Waddington landscape (KDE potential) + 3-gene attractor pie (single-on / double-on / all-on).

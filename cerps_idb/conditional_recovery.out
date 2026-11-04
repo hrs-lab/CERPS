@@ -1,0 +1,12 @@
+=== Exp 1: conditional closure (beta0 pinned) ===
+  beta0_pin=0.0400 (truth, n_mc=16): m0_hat=60.00 CI[40.00,100.00] width=60.00, covers 60=True
+  beta0_pin=0.0420 (p5pct, n_mc=8): m0_hat=62.50 CI[40.00,100.00], covers 60=True
+  beta0_pin=0.0360 (m10pct, n_mc=8): m0_hat=62.50 CI[40.00,100.00], covers 60=True
+=== Exp 2: contamination (beta0 pinned wrong) ===
+  beta0_pin=0.050: m0_hat=62.50 CI[40.00,100.00] covers 60=True
+  beta0_pin=0.060: m0_hat=62.50 CI[40.00,100.00] covers 60=True
+  beta0_pin=0.030: m0_hat=62.50 CI[46.14,100.00] covers 60=True
+=== Exp 3: operating point m0=12 ===
+  m0_obs=12: m0_hat=12.50 CI[5.00,30.00] width=25.00, covers 12=True
+
+Done in 1031.2s -> conditional_recovery.json

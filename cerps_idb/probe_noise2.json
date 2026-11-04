@@ -1,0 +1,78 @@
+{
+  "n_mc": 64,
+  "pilot_weight_norm": 232.17233698864058,
+  "inheritance_alone": {
+    "sv": [
+      0.08893072120061252,
+      7.31861860876561e-07,
+      2.992852321903256e-08
+    ],
+    "global_rank_tol1e4_vs_beta0": 1,
+    "self_rank": 1,
+    "self_flags": [
+      true,
+      false,
+      false
+    ],
+    "seconds": 115.8
+  },
+  "weighted_full": {
+    "sv": [
+      62534.96144325954,
+      6.172036614251593,
+      0.00011157833137053314
+    ],
+    "global_rank_tol1e4_vs_beta0": 1,
+    "self_rank": 1,
+    "self_flags": [
+      true,
+      false,
+      false
+    ],
+    "seconds": 116.1
+  },
+  "self_rank_by_suite": {
+    "static": {
+      "sv": [
+        99.111865996674,
+        0.009063537601637518,
+        3.3797269118733357e-21
+      ],
+      "self_rank": 1,
+      "self_flags": [
+        true,
+        false,
+        false
+      ],
+      "seconds": 115.7
+    },
+    "static,lineage": {
+      "sv": [
+        285899.43386872415,
+        21.440479715188456,
+        2.8637726511187677e-05
+      ],
+      "self_rank": 1,
+      "self_flags": [
+        true,
+        false,
+        false
+      ],
+      "seconds": 115.3
+    },
+    "static,lineage,inheritance": {
+      "sv": [
+        285899.522781777,
+        21.44049760783391,
+        2.917522093740588e-05
+      ],
+      "self_rank": 1,
+      "self_flags": [
+        true,
+        false,
+        false
+      ],
+      "seconds": 116.8
+    }
+  }
+}

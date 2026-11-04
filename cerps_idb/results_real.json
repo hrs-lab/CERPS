@@ -1,0 +1,168 @@
+{
+  "recover": {
+    "n_sim": 600,
+    "eps": 0.3,
+    "n_accepted": 0,
+    "acceptance_rate": 0.0,
+    "coverage_at_radius": 0.0,
+    "bias": "[nan nan nan]",
+    "rmse": NaN,
+    "y_obs_norm": 163.70440773160817,
+    "dist_median": 2.545045005125375,
+    "pilot_weight_norm": 18.259926587156016
+  },
+  "fisher": {
+    "rank": 2,
+    "n_params": 3,
+    "identifiable": "[ True  True False]",
+    "singular_values": [
+      271151.4203247497,
+      225.5781557572659,
+      0.0005297692446276864
+    ],
+    "param_names": [
+      "rates.beta0",
+      "grn.n_hill",
+      "epi.m0"
+    ]
+  },
+  "decompose": {
+    "d_adeq": 0.21012083350180993,
+    "d_id_prime": 0.0,
+    "g": 0.0,
+    "n_near": 1,
+    "near_std_norm": "[0. 0. 0.]",
+    "param_names": [
+      "rates.beta0",
+      "grn.n_hill",
+      "epi.m0"
+    ]
+  },
+  "minimal": {
+    "suites": [
+      {
+        "suite": [
+          "static"
+        ],
+        "fisher_rank": 1,
+        "n_params": 3,
+        "identifiable_by_fisher": false,
+        "singular_values": [
+          883.6773886920276,
+          0.020116672499404617,
+          8.062717919837139e-20
+        ],
+        "recovery_ok": false,
+        "is_O_min": false
+      },
+      {
+        "suite": [
+          "static",
+          "lineage"
+        ],
+        "fisher_rank": 2,
+        "n_params": 3,
+        "identifiable_by_fisher": false,
+        "singular_values": [
+          271151.4203247497,
+          225.5781557572659,
+          0.0005297692446276864
+        ],
+        "recovery_ok": false,
+        "is_O_min": false
+      },
+      {
+        "suite": [
+          "static",
+          "lineage",
+          "inheritance"
+        ],
+        "fisher_rank": 2,
+        "n_params": 3,
+        "identifiable_by_fisher": false,
+        "singular_values": [
+          271151.57392210764,
+          225.57818323737692,
+          0.0005301336875247313
+        ],
+        "recovery_ok": false,
+        "is_O_min": false
+      }
+    ],
+    "O_min": null,
+    "O_min_by_fisher": null,
+    "note": "2026-11-03 \u91cd\u8dd1\uff1a\u65e7 minimal \u6bb5\u542b\u65e0\u6548 timeseries/spatial \u5957\u4ef6\uff08\u5f53\u65f6 forward.py \u672a\u4ea7\u8fd9\u4e9b\u5757\uff09\u4e14 O_min gate \u88ab ABC \u9608\u503c\u5931\u914d\u6c61\u67d3\u3002\u672c\u6bb5\u4ee5 per-suite Fisher rank \u4e3a\u51c6\uff08\u89c1 minimal_fisher.json / RESULTS_minimal_fisher.md\uff09\u3002"
+  },
+  "p5check": [
+    {
+      "general_exponent_claim": 1.5,
+      "fitted_general": -1.498721799210603,
+      "fitted_reversible": -2.9978280035432934,
+      "ratio_rev_over_gen": 2.00025648864405,
+      "claim_consistent": true
+    },
+    {
+      "general_exponent_claim": 2.0,
+      "fitted_general": -2.0007763858028973,
+      "fitted_reversible": -4.00100583130582,
+      "ratio_rev_over_gen": 1.9997266359679893,
+      "claim_consistent": true
+    }
+  ],
+  "minimal_fisher_raw": {
+    "truth": [
+      0.04,
+      4.0,
+      60.0
+    ],
+    "suites": [
+      {
+        "suite": [
+          "static"
+        ],
+        "fisher_rank": 1,
+        "n_params": 3,
+        "identifiable_by_fisher": false,
+        "singular_values": [
+          883.6773886920276,
+          0.020116672499404617,
+          8.062717919837139e-20
+        ],
+        "sv_ratio_max_min": 1.0960043467698015e+22
+      },
+      {
+        "suite": [
+          "static",
+          "lineage"
+        ],
+        "fisher_rank": 2,
+        "n_params": 3,
+        "identifiable_by_fisher": false,
+        "singular_values": [
+          271151.4203247497,
+          225.5781557572659,
+          0.0005297692446276864
+        ],
+        "sv_ratio_max_min": 511829297.5186031
+      },
+      {
+        "suite": [
+          "static",
+          "lineage",
+          "inheritance"
+        ],
+        "fisher_rank": 2,
+        "n_params": 3,
+        "identifiable_by_fisher": false,
+        "singular_values": [
+          271151.57392210764,
+          225.57818323737692,
+          0.0005301336875247313
+        ],
+        "sv_ratio_max_min": 511477727.7938183
+      }
+    ],
+    "note": "Fisher-rank only; ABC recovery leg omitted (eps mismatch -> n_accepted=0 -> O_min gate meaningless; see RESULTS_real.md \u00a73).",
+    "O_min_by_fisher": null
+  }
+}

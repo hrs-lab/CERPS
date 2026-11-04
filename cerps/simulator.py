@@ -59,6 +59,21 @@ class Simulator:
             self.grn, self.x, np.zeros(n, np.int8),
             cfg.rates.x_threshold)
         self.parent_label = np.zeros(n, np.int8)
+        # Non-invasive accumulation of epigenetic-inheritance statistics.
+        # epi.inherit() is invoked at EVERY mitosis regardless of rate_mode
+        # (the `if not legacy:` guard at line 270 only gates the div_count
+        # update, NOT the partition/inherit calls at 276-278), so these
+        # moments capture the beta-kernel inheritance variance
+        # Var[u] = phi(1-phi)/(m0+1), which is MONOTONIC in epi.m0.  In the
+        # legacy rate protocol m0 does not enter the fate kinetics (rates use
+        # only the discrete label), yet the inheritance variance remains a
+        # clean, fate-independent observable of m0 -- exactly the "observe the
+        # inheritance structure" signature that lets epi.m0 be identified
+        # where static/lineage snapshots cannot.
+        self.inherit_var = np.zeros(G)
+        self.inherit_sister = np.zeros(G)
+        self.inherit_nevents = 0
+        self.G = G
         # proposal-side epigenetic generalisation layer (M2); None => use
         # the native HSL2024 continuous_step (default, zero-regression)
         self.proposal_h = None
@@ -262,6 +277,16 @@ class Simulator:
                 x1, x2 = div_mod.partition(self.x[idx], cfg.division,
                                            self.rng)
                 u1, u2 = epi.inherit(self.u[idx], cfg.epi, self.rng)
+                # --- accumulate epigenetic-inheritance statistics ---------
+                # non-invasive: records only second moments, does NOT alter
+                # the daughter states (x1/x2/u1/u2) assigned just below.
+                _phi = epi.phi_map(self.u[idx], cfg.epi)
+                _dm1 = u1 - _phi
+                _dm2 = u2 - _phi
+                _ds = u1 - u2
+                self.inherit_var += (_dm1 ** 2 + _dm2 ** 2).sum(axis=0)
+                self.inherit_sister += (_ds ** 2).sum(axis=0)
+                self.inherit_nevents += len(idx) * self.G
                 self.x[idx] = x1
                 self.u[idx] = u1
                 new = dict(

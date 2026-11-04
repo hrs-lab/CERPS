@@ -1,0 +1,56 @@
+{
+  "truth": [
+    0.04,
+    4.0,
+    60.0
+  ],
+  "suites": [
+    {
+      "suite": [
+        "static"
+      ],
+      "fisher_rank": 1,
+      "n_params": 3,
+      "identifiable_by_fisher": false,
+      "singular_values": [
+        883.6773886920276,
+        0.020116672499404617,
+        8.062717919837139e-20
+      ],
+      "sv_ratio_max_min": 1.0960043467698015e+22
+    },
+    {
+      "suite": [
+        "static",
+        "lineage"
+      ],
+      "fisher_rank": 2,
+      "n_params": 3,
+      "identifiable_by_fisher": false,
+      "singular_values": [
+        271151.4203247497,
+        225.5781557572659,
+        0.0005297692446276864
+      ],
+      "sv_ratio_max_min": 511829297.5186031
+    },
+    {
+      "suite": [
+        "static",
+        "lineage",
+        "inheritance"
+      ],
+      "fisher_rank": 2,
+      "n_params": 3,
+      "identifiable_by_fisher": false,
+      "singular_values": [
+        271151.57392210764,
+        225.57818323737692,
+        0.0005301336875247313
+      ],
+      "sv_ratio_max_min": 511477727.7938183
+    }
+  ],
+  "note": "Fisher-rank only; ABC recovery leg omitted (eps mismatch -> n_accepted=0 -> O_min gate meaningless; see RESULTS_real.md \u00a73).",
+  "O_min_by_fisher": null
+}

@@ -8,7 +8,15 @@
 
 ## 0. Proposal summary (one-sentence positioning)
 
-Using **hematopoietic stem cell (HSC) differentiation toward myeloid / lymphoid** as the demonstration system, we pour public scRNA-seq / scATAC-seq / spatial-transcriptomics / lineage-barcode datasets through a three-step pipeline — **calibration → simulation → validation** — into CERPS, systematically mining three classes of core mechanisms (GRN topology, key signaling pathways, epigenetic dynamics) via **controlled in-silico mechanism perturbations + simulation-based inference (SBI/ABC)**, and outputting publishable evidence in three forms: Waddington landscape, parameter sensitivity, and posterior predictive checks (PPC).
+> **Spine reframing (2026-10-31, see `paper-spine-identifiability.md`).** This proposal's organizing
+> question is promoted from *"which mechanism drives HSC fate"* to *"given a mechanistic fate model, what
+> can limited single-cell / lineage / time-series observations actually identify?"* The mechanism screen
+> (H1–H4 below) is retained but re-cast as **probes of the identifiability / observability frontier**; the
+> empirical anchor is the **adequacy-dominated** ABC non-convergence (`calibration-report.md` §2.2), and the
+> theoretical anchor is the P5 FPT-unidentifiability law. `cerps_idb/` computes the `g` / `m*` / `𝒪_min`
+> constants.
+
+Using **hematopoietic stem cell (HSC) differentiation toward myeloid / lymphoid** as the demonstration system, we pour public scRNA-seq / scATAC-seq / spatial-transcriptomics / lineage-barcode datasets through a three-step pipeline — **calibration → simulation → validation** — into CERPS, systematically mining three classes of core mechanisms (GRN topology, key signaling pathways, epigenetic dynamics) via **controlled in-silico mechanism perturbations + simulation-based inference (SBI/ABC)**, and outputting publishable evidence in three forms: Waddington landscape, parameter sensitivity, and posterior predictive checks (PPC) — **all three now explicitly framed as identifiability probes rather than standalone discoveries**.
 
 ---
 
@@ -167,20 +175,27 @@ Public datasets ──► [① preprocessing & pseudotime]
 ## 9. Paper framework (high-impact journal)
 
 ### 9.1 Journal targeting (choose by main contribution)
-- **Method + discovery combined → `Cell Systems` / `Nature Communications`:** `cerps-sbi` pipeline as method novelty + HSC mechanism discovery as biological result.
-- **Pure biological discovery → `Cell Stem Cell` / `Blood`:** if mechanism discovery is strong enough (e.g., P8 delay strongly supported by experimental data).
-- **Pure computational method → `PLOS Computational Biology` / `eLife`:** if the SBI wrapper and validation framework are the core contribution.
+- **Primary → `PLOS Computational Biology`:** the identifiability / observability spine is a
+  methods-computational contribution that the journal explicitly publishes ("what can/cannot be inferred";
+  cf. Schiebinger *StationaryOT*, PLOS Comp Biol 2021). The adequacy-limited empirical base is *fine* here —
+  honest limitation is a feature, not a bug.
+- **Method + discovery combined → `Cell Systems`:** if `cerps_idb` is presented as a reusable community
+  benchmark tool (it is), the "resource/method" angle fits.
+- **Conditional → `Cell Stem Cell` / `Blood`:** only if a *strong, data-supported* mechanism discovery
+  emerges — but the current empirical base is adequacy-limited, so do **not** lead with these.
+- **Pure computational method → `eLife`:** fallback if the SBI wrapper and validation framework dominate.
 
 ### 9.2 Paper structure
-1. **Title:** mechanism-clear discovery title (include system + core mechanism, e.g., "Feedback-delay-driven HSC quiescence oscillation").
-2. **Abstract:** background, data, method (CERPS+SBI), core findings, significance.
-3. **Introduction:** gap in differentiation-mechanism research; CERPS as a controlled mechanism-screening platform with its boundaries (cite the "semi-quantitative anchoring" positioning from `CERPS_audit_report`).
+1. **Title:** mechanism-clear discovery title (include system + core mechanism, e.g., "Feedback-delay-driven HSC quiescence oscillation") — **or**, under the spine, an observability-title (e.g., "What static single-cell snapshots can and cannot reveal about hematopoietic fate dynamics").
+2. **Abstract:** background, data, method (CERPS+SBI), **the fate-observability question**, core findings, significance.
+3. **Introduction:** gap in differentiation-mechanism research; **the deeper gap — observation ≠ dynamics, and snapshots cannot in general identify the dynamics that produced a state**; CERPS as a controlled mechanism-screening platform with its boundaries (cite the "semi-quantitative anchoring" positioning from `CERPS_audit_report`).
 4. **Results**
+   - **R0 (NEW, headline) The fate-observability ceiling** (Fig 0): (a) Paul-2015 calibration fails and is **adequacy-dominated** (`calibration-report.md` §2.2: Klf1:Cebpa 6.53 vs 1.50, committed bins flat); (b) the irreducible residual is bounded by the P5 FPT-unidentifiability law; (c) `cerps_idb` maps `g` / `m*` / `𝒪_min`; (d) adding lineage/time-series closes `𝒪_min`.
    - R1 data integration and calibration (Fig 2)
-   - R2 Waddington landscape reconstruction (Fig 3)
-   - R3 GRN-topology necessity (H1, Fig 4a)
-   - R4 signaling-pathway dominant factor (H2, P8 delay, Fig 5)
-   - R5 epigenetic locking and plasticity window (H3)
+   - R2 Waddington landscape reconstruction (Fig 3) — **now explicitly: the landscape itself is an observable-dependent object; its identifiability is the `g` of the landscape**
+   - R3 GRN-topology necessity (H1, Fig 4a) — *robustness of a negative finding under observability limits*
+   - R4 signaling-pathway dominant factor (H2, P8 delay, Fig 5) — *which observable set `𝒪` identifies the niche axis?*
+   - R5 epigenetic locking and plasticity window (H3) — *the non-Markovian inheritance ingredient P5's landscape+moments cannot see; does `𝒪_min` recover it?*
    - R6 non-Markovian-memory empirical evidence (H4, P6)
    - R7 statistical validation and model comparison (Fig 6)
 5. **Discussion:** biological meaning of mechanism conclusions; dialogue with existing literature (Van Liedekerke 2019 sharp-threshold tension, Duddu 2020 attractor statistics); platform boundaries (`u` single scalar per gene, continuous mode ≠ legacy); testable hypotheses and experimental proposals.
@@ -205,6 +220,7 @@ Public datasets ──► [① preprocessing & pseudotime]
 | public-data batch effects | cross-dataset harmonization (Harmony/Seurat v4); quantify only near anchor |
 | numba non-bit-level reproducibility | statistical reproducibility suffices; record versions (see `validation_report.md`) |
 | mechanism conclusion polluted by orthogonality | strictly follow `mechanisms.md` switch register and `batch.validate` trap checks |
+| **Over-claiming the ABC failure as "pure unidentifiability" (spine red line)** | always pair it with `calibration-report.md` §2.2's **adequacy** decomposition; cite P5 only for the **residual** lower bound; never let `g_empirical` be conflated with the P5 bound (state `g_empirical ≥ g_P5`) |
 
 ---
 

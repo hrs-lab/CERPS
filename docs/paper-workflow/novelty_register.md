@@ -106,3 +106,34 @@ Per the "read the full text, not just the abstract" rule, the following should b
 - Duddu 2020 / 2026 — exact attractor-statistics methodology to confirm the distribution-direction contrast.
 - Wu–Grima–Jia 2025/2026 — confirm scope is CME spectral (it is, per abstract) so the boundary paragraph is accurate.
 - Nerlov 2023 (Nat Cell Biol, s41556-023-01137-5) — "latent memory" enhancer evidence for C2.
+
+---
+
+## 6. N6 — Fate-observability / identifiability spine (framework, added 2026-10-31)
+
+> **New central claim (reframing, see `paper-spine-identifiability.md`).** The paper's organizing
+> question is promoted from "which mechanism drives HSC fate" to *"given a mechanistic fate model, what
+> can limited single-cell / lineage / time-series observations actually identify?"* The empirical anchor
+> is the **adequacy-dominated** ABC non-convergence (`calibration-report.md` §2.2: Klf1:Cebpa 6.53 vs 1.50
+> = 24.8 % of d²; committed bins ~43 %; target-construction artefacts only 3.3 %+1.7 %). The theoretical
+> anchor is the P5 FPT-unidentifiability law (residual ≍ `min{ε m^{-3/2}, m^{-2}}`, detailed-balance →
+> `m^{-4}`). The benchmark is `cerps_idb/` (`g` unidentifiability fraction, `m*` critical moment, `𝒪_min`
+> minimal observable set).
+
+| Party / Year | Verified topic (real search) | Collision with N6? | Verdict | Difference argument (our boundary) |
+|---|---|---|---|---|
+| **Schiebinger / Theis** (Waddington-OT, *Cell*; StationaryOT, *PLOS Comp Biol* 2021) | Infer cell trajectories / fate *from static snapshots* | Adjacent | 🟡 | They **assume** snapshots suffice to recover dynamics; we **quantify the residual unidentifiability when they do not** (`g` vs P5 lower bound) and define `𝒪_min` for recovery. Complementary, not competing — cite as the methodological counterpoint. |
+| **Doumic / Mischler / Perthame / Gabriel** (Sorbonne/INRIA, structured-population & growth-fragmentation identifiability, minimal observation) | Rigorous identifiability of division/fragmentation kernels from population data | Adjacent | 🟡 | Our `𝒪_min` sweep is **their program instantiated in an epigenetic-inheritance fate model**; cite as methodological ancestors. No overlap in object (size-structured vs fate-state-structured). |
+| **Majumdar / Schehr / Roldán / Reuveni** (Orsay / Madrid / Tel Aviv, resetting & FPT) | First-passage-time under resetting; stochastic thermodynamics | Adjacent | 🟡 | P5's FPT-**unidentifiability** law is the identifiability sharpening of their FPT literature; we add the "landscape + finite moments ⇒ unidentifiable up to a sharp two-parameter law" result. Cite as the FPT lineage. |
+| **Wang (汪劲) / Wolynes** (landscape & flux / funnel theory) | Potential landscape *determines* fate | Adjacent | 🟡 | Our `g` measures **how much of the landscape is observable from limited data** — qualifying (not refuting) their "landscape determines fate." Explicitly framed as a *correction of scope*, per the Q1 manifesto's honesty red line. |
+| **Peliti** (epigenetic-inheritance modeling) | Stochastic models of epigenetic-state inheritance as fate driver | Ancestor | ⚪ | We are descendants; the non-Markovian inheritance ingredient is exactly what P5's "landscape + moments" cannot see and what `𝒪_min` must recover. Cite as lineage, not competitor. |
+
+**Verdict for N6:** 🟡 adjacent / ⚪ ancestor — **no 🔴 substantive scooping**. N6 is a *methodological framing*, not a new biological mechanism, so it is unscoopable by better-dataset groups (Cell Stem Cell / Blood).
+
+**Required actions before submission (N6-specific):**
+- [ ] Cite Schiebinger/Theis in Discussion as the "snapshot-sufficiency assumption we quantify the failure of."
+- [ ] Cite Doumic/Mischler as the identifiability/minimal-observation ancestors of `𝒪_min`.
+- [ ] Cite Majumdar/Schehr/Roldán/Reuveni as the FPT lineage of the P5 law.
+- [ ] Cite Wang/Wolynes as the landscape-determines-fate framing we *scope-correct* (not attack).
+- [ ] Cite Peliti as the epigenetic-inheritance modeling ancestor.
+- [ ] **Honesty gate:** the empirical anchor is adequacy-dominated; P5 bounds only the *residual*. Never let `g_empirical` be conflated with the P5 lower bound — state `g_empirical ≥ g_P5`.
