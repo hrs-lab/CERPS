@@ -1,0 +1,13 @@
+# Keep a single canonical line ending (LF) in the repository and checkout.
+* text=auto eol=lf
+
+# Binary assets must never be line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.npz binary
+*.npy binary
+*.pkl binary
+*.zip binary

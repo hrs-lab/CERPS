@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cerps"
-version = "1.2.2"
+version = "1.3.0"
 description = "CERPS: Coupled Epigenetic-Regulatory-Population-Spatial model for cell differentiation"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,7 +28,7 @@ repro = ["matplotlib>=3.7", "numba==0.65.0"]
 test = ["pytest>=7.0"]
 
 [tool.setuptools.packages.find]
-include = ["cerps*", "cerps_sbi*"]
+include = ["cerps*", "cerps_sbi*", "cerps_idb*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

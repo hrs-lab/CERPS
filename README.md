@@ -27,6 +27,12 @@ This repository contains two parts:
    | 5 | bidirectional coupling of epigenetics, GRN and population dynamics | epi↔GRN (rates vs. activity-dependent writing), cell↔population (niche feedback, local density, paracrine field) |
    | 6 | 3D spatial position | off-lattice 3D mechanics, contact inhibition, paracrine diffusion field |
 
+3. **`cerps_idb/`** — the **identifiability benchmark**: turns the observed
+   ABC-SMC calibration failure into a reproducible program that measures the
+   unidentifiability fraction `g`, the critical moment order `m*`, and the
+   minimal observable set `O_min` (see
+   `docs/paper-workflow/paper-spine-identifiability.md`).
+
 ---
 
 ## Validation highlights (reproduction vs. paper)
@@ -66,12 +72,12 @@ python tests/test_audit_2026_10_21.py            # 19 tests (2026-10-21 audit)
 python tests/test_audit_ranges.py                # 20 range-scan tests (audit §8)
 python tests/test_m2_generalisation.py           # V1-V7 proposal-layer checks
 # every file above runs standalone; python -m pytest tests/ collects the
-# 71 pytest-style cases (the two harness files expose 13/12 of their
+# 76 pytest-style cases (the two harness files expose 13/12 of their
 # 61/93 checks as test_* functions; full 193 via the standalone commands,
-# plus the 7 M2 proposal-layer checks)
+# plus the 7 M2 proposal-layer checks and the cerps_idb benchmark cases)
 #
 # `pip install -e ".[test,repro]"` then `python -m pytest tests/ -q`
-# is the CI-equivalent run (the workflow file is in docs/verification_2026-10-23.md §6).
+# is the CI-equivalent run; the workflow is .github/workflows/tests.yml.
 
 # --- batch experiments (the experiment layer) -------------------------
 python -c "
@@ -139,7 +145,8 @@ reproduction/
   results/              generated figures, tables, batch data
 tests/                  test suites (test_cerps.py 61, test_audit_fixes.py
                         93, test_audit_2026_10_21.py 19,
-                        test_audit_ranges.py 20, test_m2_generalisation.py)
+                        test_audit_ranges.py 20, test_m2_generalisation.py,
+                        test_cerps_idb.py identifiability benchmark)
 examples/               runnable feature demonstrations
 experiments/            one-off mechanism sweeps (e.g. the C1 delay sweep)
 results/                archived sweep outputs (candidate_sweep_v1/v2.json)
@@ -153,26 +160,61 @@ docs/
                         hill() underflow guard, count/CI-state corrections)
   audit_2026-10-19.md   log of the fixes applied after the code audit
   audit_2026-10-21.md   deep audit: degenerate-limit exactness, new switches
+  audit_2026-10-21_model_and_xval.md
+                        historical independent model / cross-validation audit
+                        (Chinese; object c3babfa; kept verbatim as a dated
+                        snapshot, superseded findings are NOT re-validated)
   validity_matrix.md    mechanism x regime x switches x bias lookup table
   paper-workflow/       methodology set for turning CERPS into a paper
+cerps_idb/              identifiability benchmark (g, m*, O_min) + archived runs
 cerps_sbi/              adapter over the external CERPS_complete_package
                         kernel (needs $CERPS_SRC / $CERPS_PKG; see its README)
-.github/workflows/      CI definition (see the note below)
+.github/workflows/      CI definition (pytest + standalone harnesses)
 CONTRIBUTING.md         branch policy (main only) and contribution rules
 pyproject.toml          packaging metadata (`pip install -e ".[test,repro]"`)
 ```
 
-> **Note on the CI file.**  `.github/workflows/tests.yml` is prepared in the
-> working tree of this change but is **not yet in the repository**: GitHub
-> refuses workflow-file writes made with a personal access token
-> (workflow-injection protection: the REST API answers `403` for any path
-> under `.github/`), so it has to be added once by the repository owner
-> (web UI *Add file*, or a `git push` from a machine with direct git access
-> to github.com).  The full content is reproduced in
-> `docs/verification_2026-10-23.md` §6, and the equivalent local commands
-> are in `CONTRIBUTING.md`.
+> **CI.** `.github/workflows/tests.yml` is tracked in the repository as of
+> v1.3.0 (resolves changelog item W2). The historical content is still in
+> `docs/verification_2026-10-23.md` §6; the equivalent local commands are in
+> `CONTRIBUTING.md`.
 
 ## Changelog
+
+### v1.3.0 (2026-11-04) -- single-branch consolidation + identifiability benchmark
+
+Every piece of work that had accumulated outside the repository is now on `main`:
+
+* **Branch consolidation.** GitHub carried only `main`. The one ref not
+  reachable from it (`legacy-paper-workflow`, 5 commits on an independent
+  root) was merged with the `ours` strategy: its history is retained in the
+  DAG while the newer, strictly larger `main` tree is kept byte-identical
+  (the branch had 0 unique paths). All other historical refs were already
+  ancestors of, or merged into, `main`. No second branch remains.
+* **`cerps_idb/`** -- the identifiability benchmark (`g`, `m*`, `O_min`):
+  synthetic forward model, ABC recovery, distance decomposition, local
+  Fisher / profile analysis and the archived verification runs, plus
+  5 new pytest cases in `tests/test_cerps_idb.py`.
+* **Non-invasive inheritance statistics** in `cerps/simulator.py`
+  (`inherit_var`, `inherit_sister`, `inherit_nevents`) record the beta-kernel
+  inheritance variance without altering daughter states.
+* **Paper spine** reframed around fate observability
+  (`docs/paper-workflow/paper-spine-identifiability.md`, N6 novelty entry,
+  updated outline and proposal).
+* **Recovered** the independent 2026-10-21 model / cross-validation audit
+  (`docs/audit_2026-10-21_model_and_xval.md`) that existed only in a local
+  clone and shares no content with `docs/audit_2026-10-21.md`.
+* **CI / hygiene.** `.github/workflows/tests.yml` is finally tracked;
+  `.gitattributes` fixes three files that had been committed with CRLF;
+  machine-specific paths in the `cerps_idb` runbooks are gone.
+
+> **Branch-creation enforcement is still pending.** The repository ruleset
+> specified in `CONTRIBUTING.md` could not be created by the available
+> fine-grained PAT (`POST /repos/hrs-lab/CERPS/rulesets` returns 403:
+> `Resource not accessible by personal access token` -- the token lacks
+> `Administration: write`). Until the repository owner imports that ruleset
+> once in Settings -> Rules -> Rulesets, "main only" is a convention, not a
+> server-enforced rule.
 
 ### v1.2.2 (2026-10-25) -- second independent verification pass + hill() guard
 

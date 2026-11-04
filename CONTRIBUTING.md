@@ -9,7 +9,10 @@ the stale `add-paper-workflow` branch (0 commits ahead / 6 behind, byte-identica
 tree) was deleted, and `main` is the only ref.  The *enforcement* ruleset could
 **not** be created by the automation that prepared this change, because
 creating a ruleset requires `Administration: write`, which the available token
-does not have.  It therefore has to be applied **once, by the repository
+does not have.  This was re-confirmed on 2026-11-04: `POST
+/repos/hrs-lab/CERPS/rulesets` answered `403 Resource not accessible by
+personal access token` even though the token reports `admin: true` on the
+repository.  It therefore has to be applied **once, by the repository
 owner**:
 
 > Settings → Rules → Rulesets → *New ruleset* → *Import as JSON*, then paste
@@ -51,12 +54,13 @@ visible and reviewable.
 
 ```bash
 pip install -e ".[test,repro]"
-python -m pytest tests/ -q          # 71 pytest cases
+python -m pytest tests/ -q          # 76 pytest cases
 python tests/test_cerps.py           # 61 checks (human-readable report)
 python tests/test_audit_fixes.py     # 93 checks
 python tests/test_audit_2026_10_21.py
 python tests/test_audit_ranges.py
 python tests/test_m2_generalisation.py   # V1-V7, proposal layer
+# tests/test_cerps_idb.py is pytest-only (no standalone harness)
 ```
 
 The two hand-written harness files (`test_cerps.py`,

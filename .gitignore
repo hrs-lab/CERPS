@@ -8,3 +8,8 @@ reproduction/results/data/_runlog.txt
 # CERPS example outputs are kept; add here anything you don't want:
 *.tmp.npz
 .ipynb_checkpoints/
+# local scratch backups and interpreter caches
+*.bak
+*.bak_*
+*.pyo
+.mypy_cache/
