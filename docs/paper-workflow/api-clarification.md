@@ -24,7 +24,7 @@ codebases. It has now been corrected everywhere it appeared.
 
 ## 2. The two implementations (authoritative)
 
-### A. `cerps/` — class-based framework (THIS repository, v1.3.0; implementation A unchanged since v1.1.0)
+### A. `cerps/` — class-based framework (THIS repository, v1.3.1; implementation A unchanged since v1.1.0)
 
 The primary platform. See `cerps/__init__.py`, `docs/model_spec.md`.
 
@@ -50,7 +50,8 @@ A separate artifact (e.g. the local `CERPS_complete_package` checkout):
 * **Has no `delay_steps`** (no delay buffer in the kernel).
 
 This kernel is what the `cerps_sbi/` adapter wraps, and it is what produced the
-candidate sweeps reported here (`results/candidate_sweep_v1.json`, `v2.json`).
+candidate sweeps reported here (`results/candidate_sweep_v1.json`,
+`results/candidate_sweep_v2.json`).
 
 ---
 

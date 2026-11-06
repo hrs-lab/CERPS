@@ -21,6 +21,7 @@ if __package__ in (None, ""):
     )
 
 import json
+import os
 import time
 
 import numpy as np
@@ -39,7 +40,8 @@ N_GRID = 800       # decompose grid
 N_SIM_MIN = 300    # per-suite recovery in the minimal-observation sweep
 N_PILOT = 200
 SEED = 0
-RESULT_PATH = "cerps_idb/results_real.json"
+RESULT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "results_real.json")
 
 
 def _t() -> float:

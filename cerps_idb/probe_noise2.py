@@ -12,6 +12,7 @@ Decisive questions:
 Writes cerps_idb/probe_noise2.json.
 """
 import json
+import os
 import time
 
 import numpy as np
@@ -89,6 +90,7 @@ for suite in [["static"], ["static", "lineage"],
     print(f"    {suite}: self_rank={rs} sv={[round(x,4) for x in f['singular_values']]} "
           f"({time.time()-t0:.1f}s)", flush=True)
 
-with open("cerps_idb/probe_noise2.json", "w") as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      "probe_noise2.json"), "w") as fh:
     json.dump(out, fh, indent=2)
 print("WROTE cerps_idb/probe_noise2.json", flush=True)

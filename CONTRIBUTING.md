@@ -4,7 +4,7 @@
 
 This repository is meant to have **exactly one branch, `main`**.
 
-**Current state (2026-10-23).** The repository *does* have a single branch:
+**Current state (2026-11-06, re-verified).** The repository *does* have a single branch:
 the stale `add-paper-workflow` branch (0 commits ahead / 6 behind, byte-identical
 tree) was deleted, and `main` is the only ref.  The *enforcement* ruleset could
 **not** be created by the automation, because creating a ruleset requires
@@ -13,10 +13,19 @@ tree) was deleted, and `main` is the only ref.  The *enforcement* ruleset could
 by personal access token` on 2026-10-23, 2026-11-04 and again on 2026-11-06,
 even though the token reports `admin: true` on the repository.  The exact
 ruleset is committed as `docs/ci/main-only-branch-policy.json` and has to be
-applied **once, by the repository owner**:
+applied **once, by the repository owner** with a token holding
+`Administration: write` and `Workflows: read and write`:
 
-> Settings → Rules → Rulesets → *New ruleset* → *Import as JSON*, then paste
-> the block below (target **Branch**), and leave enforcement **Active**.
+```bash
+export GITHUB_TOKEN=<classic PAT with repo+workflow, or fine-grained as above>
+python tools/install_branch_policy.py --dry-run   # inspect first
+python tools/install_branch_policy.py             # apply
+```
+
+The installer is idempotent: it creates the ruleset, installs both workflow
+files, protects `main`, and prints each step's HTTP status. Manual
+alternative: Settings → Rules → Rulesets → *New ruleset* → *Import as JSON*,
+paste the block below (target **Branch**), leave enforcement **Active**.
 
 ```json
 {
@@ -44,7 +53,12 @@ What that buys:
 | `non_fast_forward` | `main` history cannot be force-rewritten |
 | bypass actor (admin) | the repository owner can still lift it when needed |
 
-Until it is applied the policy is a convention only, so please respect it:
+A second, optional fallback is `docs/ci/enforce-single-branch.yml`: copy it
+to `.github/workflows/` and GitHub Actions will delete any newly created
+non-`main` branch.  Installing workflow files also requires *Workflows: read
+and write*, so both paths need a one-time owner action.
+
+Until one of them is applied the policy is a convention only, so please respect it:
 to contribute, **fork the repository, work on your fork, and open a pull
 request against `main`**.  There is deliberately no `develop`/`feature-*`
 branch; work that is not ready lives in a fork or in an open PR, where it is
@@ -80,7 +94,8 @@ the standalone commands are the authoritative full run.
 3. **Keep the registry honest.**  New mechanism ideas go into
    `docs/paper-workflow/candidate_register.md` with an explicit status; a
    result that cannot be reproduced goes to `GRAVE` in
-   `mechanism-lab/hypotheses/_ledger.tsv`, not into the changelog.
+   `docs/paper-workflow/candidate_register.md` (status `GRAVE`), not into
+   the changelog.
 4. **No machine-specific paths.**  External kernels are located through
    environment variables (`CERPS_SRC`, `CERPS_PKG`) or relative paths --
    never an absolute path in your home directory.

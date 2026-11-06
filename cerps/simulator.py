@@ -61,7 +61,7 @@ class Simulator:
         self.parent_label = np.zeros(n, np.int8)
         # Non-invasive accumulation of epigenetic-inheritance statistics.
         # epi.inherit() is invoked at EVERY mitosis regardless of rate_mode
-        # (the `if not legacy:` guard at line 270 only gates the div_count
+        # (the `if not legacy:` guard at line 271 only gates the div_count
         # update, NOT the partition/inherit calls at 276-278), so these
         # moments capture the beta-kernel inheritance variance
         # Var[u] = phi(1-phi)/(m0+1), which is MONOTONIC in epi.m0.  In the

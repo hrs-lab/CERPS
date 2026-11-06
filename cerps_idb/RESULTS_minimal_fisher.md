@@ -1,7 +1,8 @@
 # CERPS 最小可观测量 O_min —— per-suite Fisher rank 闭环报告（P5 推广稿预言检验）
 
 **日期**：2026-11-03
-**动机**：闭合 `P5推广_多维与继承核_草稿.md` §4 的预言检验闭环。原 `results_real.json` 的 `minimal` 段是 **2026-11-01** 跑的，当时 `forward.py` 尚未把 `inheritance` 块加进 `CerpsForwardModel`、且 `run_real.py` 的 suites 仍引用当时已不存在的 `timeseries`/`spatial` 块——故该段**过时且含无效套件**。本文用当前代码（`forward.py` 含 `inheritance` 块）重跑 per-suite Fisher，给 P5 预言 P1/P2/P3 一个**诚实的 Empirical 裁定**。
+**动机**：闭合 `P5推广_多维与继承核_草稿.md` §4 的预言检验闭环（该草稿为仓库外文档，
+未随本仓库分发）。原 `results_real.json` 的 `minimal` 段是 **2026-11-01** 跑的，当时 `forward.py` 尚未把 `inheritance` 块加进 `CerpsForwardModel`、且 `run_real.py` 的 suites 仍引用当时已不存在的 `timeseries`/`spatial` 块——故该段**过时且含无效套件**。本文用当前代码（`forward.py` 含 `inheritance` 块）重跑 per-suite Fisher，给 P5 预言 P1/P2/P3 一个**诚实的 Empirical 裁定**。
 **脚本**：`cerps_idb/run_minimal_fisher.py`（只算 per-suite 局部 Fisher rank + 奇异值，跳过 ABC 恢复腿）
 **产物**：`cerps_idb/minimal_fisher.json`，并已合并进 `cerps_idb/results_real.json` 的 `minimal` 段（替换 stale 段，保留 `recover/fisher/decompose/p5check` 原有有效段）。
 

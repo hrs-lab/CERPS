@@ -234,7 +234,7 @@ class ProposalGRN:
         # effective epigenetic impact: zeroed (not removed) when the alpha
         # gate is off, so the exponential keeps the native term order
         self.lam_eff = self.lam_v if self.epi_gate_alpha else np.zeros(G)
-        self._paracrine_weight = np.zeros(0)
+        self._paracrine_weight = np.zeros(G)
 
     # ------------------------------------------------------------------
     # gate evaluation ---------------------------------------------------

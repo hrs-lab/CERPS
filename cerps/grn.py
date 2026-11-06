@@ -85,6 +85,10 @@ class GRN:
         self.S_rep_n = self.S_rep ** self.n
         self.S_act_n = self.S_act ** self.n
         self.has_cross = bool(self.B.any() or self.C.any())
+        # Default paracrine weights must have the gene count: a (0,) array
+        # makes a direct GRN.step(paracrine=...) call fail to broadcast
+        # when the simulator has not called set_paracrine_weight().
+        self._paracrine_weight = np.zeros(G)
 
     # ------------------------------------------------------------------
     def activation_levels(self, x):
@@ -129,8 +133,9 @@ class GRN:
         # explicit-Euler scheme against rare extreme transients.
         return np.clip(x + dx * dt, 0.0, 1.0e3)
 
-    # paracrine response weights (set by the simulator from SpaceConfig)
-    _paracrine_weight = np.zeros(0)
+    # paracrine response weights (set by the simulator from SpaceConfig);
+    # __init__ sets the instance value to np.zeros(G).
+    _paracrine_weight = None
 
     def set_paracrine_weight(self, w):
         self._paracrine_weight = np.asarray(w, float)

@@ -140,7 +140,8 @@ homeostasis numbers match `fig4_homeostasis.csv`.
 | `docs/paper-workflow/execution-runbook.md`, `cerps_sbi/README.md`, `docs/audit_2026-10-19.md` | 11 further absolute paths (interpreter, kernel, audit working dir) | documentation that cannot be followed by anyone else, plus the author's home directory in a **public** repository |
 
 No secrets, no tokens, no files > 1 MB (repo total 4.3 MB, 46 Python files /
-8 414 LOC, 25 markdown documents / 3 492 lines).
+8 414 LOC, 25 markdown documents / 3 492 lines -- all figures are a
+snapshot taken at the time of this report, not the current tree).
 
 ### 2.6 Axis 6 & 7 — packaging and CI
 
@@ -205,7 +206,8 @@ therefore **deleted rather than merged** (an empty merge commit would only
 misrepresent that the two trees were identical), and the branch that carried
 this verification work was committed directly on `main`.
 
-A repository ruleset now enforces the one-branch policy:
+A repository ruleset for the one-branch policy is specified below but was
+not applied by the automation (see the 403 note in §"Enforcement" below):
 
 | rule | target | effect |
 |---|---|---|
@@ -226,7 +228,8 @@ code, and both are recorded here instead of being papered over:
    `PUT /contents/.github/workflows/tests.yml` both fail (`403` / `404`)
    while identical writes to any other path succeed.  The file is therefore
    left for the repository owner to add once; its content is in §6 and the
-   reason is stated in `README.md` and `CONTRIBUTING.md`.
+   reason is stated in `README.md`; `CONTRIBUTING.md` gained a matching CI
+   section on 2026-11-06.
 2. **The ruleset could not be created.**  Creating a ruleset needs
    `Administration: write`, which the available token does not grant.  The
    importable JSON is in `CONTRIBUTING.md`; the branch itself *was* deleted,

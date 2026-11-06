@@ -170,7 +170,8 @@ docs/
   paper-workflow/       methodology set for turning CERPS into a paper
 cerps_idb/              identifiability benchmark (g, m*, O_min) + archived runs
 cerps_sbi/              adapter over the external CERPS_complete_package
-                        kernel (needs $CERPS_SRC / $CERPS_PKG; see its README)
+                        kernel (set $CERPS_SRC to its src/; $CERPS_PKG is
+                        only a shell convenience variable -- see its README)
 docs/ci/                CI workflow template (see the note below)
 CONTRIBUTING.md         branch policy (main only) and contribution rules
 pyproject.toml          packaging metadata (`pip install -e ".[test,repro]"`)
@@ -203,7 +204,9 @@ is byte-identical to the remote tree (124/124 text files).
   (importable ruleset) and `docs/ci/enforce-single-branch.yml` (fallback
   workflow that deletes any newly created non-`main` branch) are committed.
   The available token can apply neither (403 for both ruleset and workflow
-  writes), so one of them must be applied once by the owner via the web UI.
+  writes), so one of them must be applied once by the owner -- either in the
+  Web UI, or via the one-command installer `tools/install_branch_policy.py`
+  with a suitably scoped token.
 * **CI template** corrected: the standalone job runs five harnesses
   (61+93+19+20+7 = 200 checks), not 193.
 * **Documentation** reconciled: the current pytest count is 76 (two dated
@@ -215,6 +218,18 @@ is byte-identical to the remote tree (124/124 text files).
   `cerps_sbi` loads the external kernel explicitly instead of shadowing the
   `cerps` package; package-relative imports and CLI entry points were made
   explicit; defensive guards and type annotations were added.
+* **One-command policy installer.** `tools/install_branch_policy.py`
+  (standard library, idempotent) creates the ruleset, installs both workflow
+  files and protects `main` in one run, printing a per-step HTTP diagnosis.
+  A real run on 2026-11-06 with the automation token returned four `403`s.
+* **Second consistency pass.** Version bumped to 1.3.1 in `pyproject.toml`
+  and `cerps/__init__.py`; 11 corrections lost to a batch-script defect were
+  recovered; `cerps_idb/` result paths made CWD-independent;
+  `GRN._paracrine_weight` now defaults to `np.zeros(G)`; dangling path
+  references and historical-snapshot numbers annotated.
+* **Open items with evidence.** `docs/open_items_2026-11-06.md` records the
+  evidence chains for the `a_tf` equation mismatch and the v2 sweep run-count
+  discrepancy, without changing any formula or conclusion.
 
 ### v1.3.0 (2026-11-04) -- single-branch consolidation + identifiability benchmark
 
@@ -272,7 +287,7 @@ v1.2.1 portability fixes.  Three corrections were applied:
 | id | finding | fix |
 |---|---|---|
 | W1 | `rates.hill` evaluates `v**p/(K**p+v**p)` naively; at `p >~ 1200` both powers underflow (0/0) or `v^p` overflows while `K^p` underflows (inf/inf) -> **NaN**.  Unreachable with any configured switch (`p <= 40`), but a real cliff | guarded form; fast path is bit-identical to the historical formula, plus 2 regression tests (`test_audit_ranges.py` 18 -> 20; suite 191 -> 193, pytest 69 -> 71) |
-| W2 | README claimed `.github/workflows/tests.yml` "exists in the working tree", but the file was absent; the CI content survived only inside `docs/verification_2026-10-23.md` §6 | workflow file (re)created in the working tree from §6 with corrected counts; the note now states the PAT block accurately |
+| W2 | README claimed `.github/workflows/tests.yml` "exists in the working tree", but the file was absent; the CI content survived only inside `docs/verification_2026-10-23.md` §6 | CI definition preserved as `docs/ci/tests.yml`; installation under `.github/workflows/` is blocked by the token's missing `workflow` scope, so W2 remains open. The note states the PAT block accurately. |
 | W3 | repository layout omitted `experiments/` and `results/` | both added to the layout |
 
 ### v1.2.1 (2026-10-23) -- multi-axis cross-verification + single-branch policy
@@ -328,7 +343,7 @@ Suite after the merge: every test file is standalone-runnable
 (`python tests/<file>.py`) -- `test_cerps.py` 61 + `test_audit_fixes.py`
 93 + `test_audit_2026_10_21.py` 19 + `test_audit_ranges.py` 18 = **191
 checks passed**, plus the M2 V1-V7 suite.  (`python -m pytest tests/`
-collects the 62 pytest-style cases; the two harness files expose only
+collected the 62 pytest-style cases at that release; the two harness files expose only
 13/12 of their checks as `test_*` functions, so the standalone commands
 are the authoritative full run.)
 

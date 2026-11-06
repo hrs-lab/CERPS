@@ -5,9 +5,10 @@ identifiable (so that O_min can close, rank -> 3) once the Monte-Carlo noise
 floor on the inheritance-variance estimator is suppressed by averaging n_mc
 independent replicates into each y_obs.
 
-Outputs JSON to cerps_idb/probe_noise.json for the report.
+Outputs probe_noise.json next to this script (see RESULTS_noise_reduction.md).
 """
 import json
+import os
 import time
 
 import numpy as np
@@ -82,6 +83,7 @@ print(f"[D] weighted full suite: rank={fW['rank']} "
       f"sv={[round(x,4) for x in fW['singular_values']]} "
       f"({time.time()-t0:.1f}s)", flush=True)
 
-with open("cerps_idb/probe_noise.json", "w") as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      "probe_noise.json"), "w") as fh:
     json.dump(out, fh, indent=2)
 print("WROTE cerps_idb/probe_noise.json", flush=True)

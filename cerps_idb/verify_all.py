@@ -11,7 +11,7 @@ Run from the CERPS repo root:
     python -u -m cerps_idb.verify_all > cerps_idb/verify_all.out 2>&1
 """
 from __future__ import annotations
-import json, time, math
+import json, os, time, math
 import numpy as np
 from scipy import integrate, stats
 
@@ -355,5 +355,6 @@ OUT["H_derivative"] = {str(m0): [-phi1mphi/(m0+1)**2] for m0 in [12,30,60,120]}
 log("=" * 70)
 log("ALL SECTIONS DONE -- wrote verify_all.json")
 log("=" * 70)
-with open("cerps_idb/verify_all.json", "w") as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      "verify_all.json"), "w") as fh:
     json.dump(OUT, fh, indent=2)

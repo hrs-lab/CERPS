@@ -25,6 +25,7 @@ if __package__ in (None, ""):
     )
 
 import json
+import os
 import time
 
 import numpy as np
@@ -34,7 +35,8 @@ from . import fisher_local as FL
 from . import summaries as S
 
 SEED = 0
-RESULT_PATH = "cerps_idb/minimal_fisher.json"
+RESULT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "minimal_fisher.json")
 
 SUITES = [
     ["static"],

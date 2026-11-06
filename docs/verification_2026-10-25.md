@@ -52,7 +52,8 @@ large packs; the fetch used the configured `ghfast.top` proxy mirror.
 
 Written from scratch; only the public API of `cerps/` was used.  Result:
 **31/31 passed**.  The full script is the companion file
-`verify_cerps.py` logic described in §4; the highlights:
+a one-off independent recomputation script (not archived in this repository;
+described in §4); the highlights:
 
 | id | claim | measured | verdict |
 |---|---|---|---|
@@ -111,7 +112,7 @@ A PAT probe (`POST /git/trees` with a `.github/` path) confirms GitHub's
 workflow-injection protection is still in force for this token:
 `403 Resource not accessible by personal access token`.  The workflow file
 was therefore (re)created in the working tree from §6 (counts corrected to
-70/192) for the owner to commit once; the README note now states the block
+71/193 at v1.2.2) for the owner to commit once; the README note now states the block
 accurately instead of asserting a file that is not there.
 
 ### 2.4 Axis 4 — archived data vs README (all match)

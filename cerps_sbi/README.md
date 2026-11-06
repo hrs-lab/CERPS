@@ -1,5 +1,12 @@
 # cerps_sbi — honest adapter over the real CERPS kernel
 
+> **Optional package.** This adapter needs the external
+> `cerps_model/src/cerps.py` kernel, which is **not distributed in this
+> repository**. Set `CERPS_SRC` to the kernel's `src/` directory before
+> importing it; without the kernel, `import cerps_sbi` raises a clear
+> `ImportError`. Everything else in the repository (including `cerps/`,
+> `cerps_idb/`, the tests and the reproduction engines) is self-contained.
+
 This package wraps the **actual** CERPS kernel in `cerps_model/src/cerps.py` so
 the `paper-workflow` methodology (docs/paper-workflow/*.md) is **executable**
 rather than aspirational. It re-exposes the conceptual API names used in the

@@ -218,7 +218,8 @@ bit-for-bit. This is a known limitation, not a code defect.**
   reference transition matrix (SC row: 73.974 / 13.096 / 12.930) gives
   `max|ref − paper| = 0.1406 pp`, and against the stored numba matrix
   `max|ref − numba| = 0.1039 pp` — the latter reproduces the archived
-  `reference_vs_numba.json` value `0.10385053826536605` **to the last
+  `reproduction/results/tables/reference_vs_numba.json` value
+  `0.10385053826536605` **to the last
   digit**. Environment: numba 0.65.0, numpy 2.x, Windows/x86-64. This
   supersedes the two L2′/cross-engine figures (0.1336 / 0.1143 pp) quoted in
   `docs/audit_2026-10-21.md` before the re-run, which came from an

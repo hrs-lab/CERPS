@@ -8,7 +8,30 @@ automation token on 2026-11-06**: `POST /repos/hrs-lab/CERPS/rulesets` and
 lacks `Administration: write` and `Workflows: read and write`). A one-time
 action by the repository owner is therefore required.
 
-## Option A (preferred): import the ruleset
+## One-command installation (recommended)
+
+With a token that has `Administration: write` and `Workflows: read and write`
+(classic PAT with `repo` + `workflow`, or a fine-grained PAT with those
+permissions):
+
+```bash
+export GITHUB_TOKEN=<token>
+python tools/install_branch_policy.py --dry-run   # inspect, writes nothing
+python tools/install_branch_policy.py             # apply
+```
+
+`tools/install_branch_policy.py` is idempotent and standard-library only. It
+creates the ruleset, installs `tests.yml` and `enforce-single-branch.yml` into
+`.github/workflows/`, protects `main`, prints each HTTP status, and exits
+non-zero with a precise permission diagnosis if anything fails. Running it on
+2026-11-06 with the automation token produced four `403` responses, so the
+policy is *still* a convention until a suitably scoped token is used.
+
+If your network uses a broken HTTP proxy, clear `HTTPS_PROXY`/`HTTP_PROXY`
+before running (the repository's global `insteadOf` mirror was also found to
+be unreliable on 2026-11-06; the script talks to `api.github.com` directly).
+
+## Option A (manual): import the ruleset
 
 Settings -> Rules -> Rulesets -> *New ruleset* -> *Import as JSON*, paste
 `main-only-branch-policy.json`, keep enforcement **Active**, then save.
@@ -20,7 +43,7 @@ Settings -> Rules -> Rulesets -> *New ruleset* -> *Import as JSON*, paste
 | `non_fast_forward` | `main` history cannot be force-rewritten |
 | bypass actor (admin) | the owner can still lift the policy when needed |
 
-## Option B (fallback): install the deletion workflow
+## Option B (manual fallback): install the deletion workflow
 
 Copy `enforce-single-branch.yml` to
 `.github/workflows/enforce-single-branch.yml` (web UI, or push once with a

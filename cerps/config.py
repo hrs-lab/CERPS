@@ -174,7 +174,7 @@ class RatesConfig:
     x_threshold: float = 0.5        # legacy classification threshold
     # continuous-rate parameters (sharp limits reproduce legacy values)
     p_switch: float = 12.0          # Hill exponent of the sharp switch
-    K_switch: float = None          # Hill threshold of the stemness switch;
+    K_switch: float | None = None          # Hill threshold of the stemness switch;
                                     # None -> derived so that the continuous
                                     # boundary coincides with the legacy
                                     # x_threshold on the diagonal
