@@ -157,7 +157,7 @@ fixed-epigenetic-state divisions (Fig. 3 protocol).
 **193 checks**: `test_cerps.py` 61 + `test_audit_fixes.py` 93 +
 `test_audit_2026_10_21.py` 19 + `test_audit_ranges.py` 20, plus the
 `test_m2_generalisation.py` V1-V7 proposal-layer suite (7 checks, also
-exposed to `pytest`).  `python -m pytest tests/` collects 71 cases
+exposed to `pytest`).  `python -m pytest tests/` collects 76 cases
 (61 + 93 checks include hand-rolled harness output, so the two counts
 differ by design — see the README).  Coverage includes:
 

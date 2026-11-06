@@ -264,6 +264,6 @@ cerps/simulator.py   individual-based event loop, records, snapshots
 cerps/batch.py       sweeps, statistics, numerical-health checks
 cerps/h_general.py   proposal layer F = (G, H) with epigenetic gates
 cerps/notation.py    (x,u) vs (u,v) naming alias layer
-tests/               193 standalone checks / 71 pytest cases
+tests/               193 standalone checks / 76 pytest cases
 examples/            runnable demonstrations of each feature
 ```

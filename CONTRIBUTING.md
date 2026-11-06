@@ -7,13 +7,13 @@ This repository is meant to have **exactly one branch, `main`**.
 **Current state (2026-10-23).** The repository *does* have a single branch:
 the stale `add-paper-workflow` branch (0 commits ahead / 6 behind, byte-identical
 tree) was deleted, and `main` is the only ref.  The *enforcement* ruleset could
-**not** be created by the automation that prepared this change, because
-creating a ruleset requires `Administration: write`, which the available token
-does not have.  This was re-confirmed on 2026-11-04: `POST
-/repos/hrs-lab/CERPS/rulesets` answered `403 Resource not accessible by
-personal access token` even though the token reports `admin: true` on the
-repository.  It therefore has to be applied **once, by the repository
-owner**:
+**not** be created by the automation, because creating a ruleset requires
+`Administration: write`, which the available fine-grained token lacks.
+`POST /repos/hrs-lab/CERPS/rulesets` answered `403 Resource not accessible
+by personal access token` on 2026-10-23, 2026-11-04 and again on 2026-11-06,
+even though the token reports `admin: true` on the repository.  The exact
+ruleset is committed as `docs/ci/main-only-branch-policy.json` and has to be
+applied **once, by the repository owner**:
 
 > Settings → Rules → Rulesets → *New ruleset* → *Import as JSON*, then paste
 > the block below (target **Branch**), and leave enforcement **Active**.
@@ -89,6 +89,17 @@ the standalone commands are the authoritative full run.
    archived Table-3 data are statistically reproducible but not
    bit-reproducible across numba versions (see
    `docs/validation_report.md` §6).
+
+## CI
+
+The workflow definition lives at `docs/ci/tests.yml` (pytest suite plus five
+standalone harnesses).  It is **not** installed under `.github/workflows/`
+because the available fine-grained PAT lacks the `workflow` scope: on
+2026-11-06 `PUT /repos/hrs-lab/CERPS/contents/.github/workflows/tests.yml`
+returned `403 Resource not accessible by personal access token`.  An owner
+can enable CI by copying that file to `.github/workflows/tests.yml` in the
+web UI, or by pushing it once with a token holding *Workflows: read and
+write*.  Until then, run the commands under "Development" locally.
 
 ## License
 

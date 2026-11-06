@@ -104,8 +104,10 @@ python validate_against_cpp.py      # compare with the original C++ output
 ```
 
 Each batch checkpoints its results under `reproduction/results/data/`
-(skipped on re-run); figures land in `reproduction/results/figures/`,
-tables in `reproduction/results/tables/`.
+(runtime-generated, **not committed** -- see `.gitignore`); figures land
+in `reproduction/results/figures/`, tables in `reproduction/results/tables/`.
+The derived figures and tables are committed; regenerating them from the
+raw batches requires rerunning `run_batches.py` (~4 h, 2 cores).
 
 ### The batch layer (`cerps/batch.py`)
 
@@ -176,17 +178,43 @@ pyproject.toml          packaging metadata (`pip install -e ".[test,repro]"`)
 
 > **CI.** The workflow definition is kept at `docs/ci/tests.yml`; it is the
 > CI-equivalent run. It is deliberately **not** installed under
-> `.github/workflows/`: the fine-grained PAT used for the v1.3.0 push lacks
-> the `workflow` scope, so GitHub rejects any ref update that creates or
-> changes a workflow file (`refusing to allow a Personal Access Token to
-> create or update workflow ... without workflow scope`). To activate CI, a
+> `.github/workflows/`: the token used for the v1.3.0 push and the token used
+> for the 2026-11-06 consolidation both lack the `workflow` scope, so GitHub
+> rejects any ref update that creates or changes a workflow file (verified
+> again on 2026-11-06: `PUT .../contents/.github/workflows/tests.yml` ->
+> `403 Resource not accessible by personal access token`). To activate CI, a
 > repository owner can copy `docs/ci/tests.yml` to
 > `.github/workflows/tests.yml` via the web UI, or push that single file with
-> a token holding *Workflows: read and write*. The content is also reproduced
-> in `docs/verification_2026-10-23.md` §6; local commands are in
-> `CONTRIBUTING.md`.
+> a token holding *Workflows: read and write*. An earlier version (with the
+> v1.2.1 counts) is preserved in `docs/verification_2026-10-23.md` §6;
+> local commands are in `CONTRIBUTING.md`.
 
 ## Changelog
+
+### v1.3.1 (2026-11-06) -- consolidation audit and hygiene
+
+A cross-check of the GitHub repository against every local checkout confirmed
+that the single-branch consolidation is complete: `main` is the only ref,
+all three historical merge parents are ancestors of `main`, the former
+`add-paper-workflow` branch has 0 unique paths, and the freshest local clone
+is byte-identical to the remote tree (124/124 text files).
+
+* **Branch-policy assets.** `docs/ci/main-only-branch-policy.json`
+  (importable ruleset) and `docs/ci/enforce-single-branch.yml` (fallback
+  workflow that deletes any newly created non-`main` branch) are committed.
+  The available token can apply neither (403 for both ruleset and workflow
+  writes), so one of them must be applied once by the owner via the web UI.
+* **CI template** corrected: the standalone job runs five harnesses
+  (61+93+19+20+7 = 200 checks), not 193.
+* **Documentation** reconciled: the current pytest count is 76 (two dated
+  documents still said 71); the v1.2.2 snapshot, ruleset status and several
+  dangling path references were corrected; four machine-specific absolute
+  paths in historical audit notes were redacted.
+* **Code hygiene** (no numerical formula changed): `rates.hill` now handles
+  scalar/array broadcasting and suppresses spurious floating-point warnings;
+  `cerps_sbi` loads the external kernel explicitly instead of shadowing the
+  `cerps` package; package-relative imports and CLI entry points were made
+  explicit; defensive guards and type annotations were added.
 
 ### v1.3.0 (2026-11-04) -- single-branch consolidation + identifiability benchmark
 
@@ -217,13 +245,18 @@ Every piece of work that had accumulated outside the repository is now on `main`
   open); `.gitattributes` fixes three files that had been committed with
   CRLF; machine-specific paths in the `cerps_idb` runbooks are gone.
 
-> **Branch-creation enforcement is still pending.** The repository ruleset
-> specified in `CONTRIBUTING.md` could not be created by the available
-> fine-grained PAT (`POST /repos/hrs-lab/CERPS/rulesets` returns 403:
-> `Resource not accessible by personal access token` -- the token lacks
-> `Administration: write`). Until the repository owner imports that ruleset
-> once in Settings -> Rules -> Rulesets, "main only" is a convention, not a
-> server-enforced rule.
+> **Branch-creation enforcement is still pending (re-confirmed 2026-11-06).**
+> The ruleset is now shipped as a ready-to-import file at
+> `docs/ci/main-only-branch-policy.json`. Creating it via the API still fails
+> (`POST /repos/hrs-lab/CERPS/rulesets` -> `403 Resource not accessible by
+> personal access token`; the token lacks `Administration: write`), so the
+> owner must import that JSON **once**: Settings -> Rules -> Rulesets ->
+> New ruleset -> Import as JSON. A fallback workflow is provided at
+> `docs/ci/enforce-single-branch.yml` (copy to `.github/workflows/` to delete
+> any newly created non-`main` branch); installing it needs *Workflows:
+> read and write* too. Until one of them is applied, "main only" is a
+> convention, not a server-enforced rule. The repository currently has
+> exactly one ref, `main`.
 
 ### v1.2.2 (2026-10-25) -- second independent verification pass + hill() guard
 
@@ -390,7 +423,7 @@ that the paper's Table 2 lists `m2 = 1.0` while its own simulations
 
 The authors' original C++/Matlab implementation (GPL-3.0) is at
 https://github.com/jinzhilei/Cell-type-transition and is **not**
-redistributed here.  `reproduction/docs` documents exactly how the Python
+redistributed here.  `docs/protocol_notes.md` documents exactly how the Python
 engines mirror its protocol, including the places where the released code
 differs from the text of the paper (see `docs/protocol_notes.md`).
 

@@ -14,6 +14,12 @@ observable.
 
 from __future__ import annotations
 
+if __package__ in (None, ""):
+    raise SystemExit(
+        "This module uses package-relative imports. Run it from the "
+        "repository root as: python -m cerps_idb.run_real"
+    )
+
 import json
 import time
 

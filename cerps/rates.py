@@ -60,16 +60,22 @@ def hill(v, K, p):
     practice -- it removes a reachability cliff, not a live defect (found
     by the 2026-10-25 independent verification pass).
     """
-    vp = np.power(v, p)
-    kp = np.power(K, p)
-    denom = kp + vp
-    ok = (denom > 0.0) & np.isfinite(denom)
-    ratio = np.divide(vp, denom, out=np.ones_like(np.asarray(vp, float)),
-                      where=ok)
+    with np.errstate(over="ignore", under="ignore", invalid="ignore",
+                    divide="ignore"):
+        vp = np.power(v, p)
+        kp = np.power(K, p)
+        denom = kp + vp
+        ok = (denom > 0.0) & np.isfinite(denom)
+        # `out` must follow the *broadcast* shape of v and K; using the
+        # shape of vp alone breaks scalar-v / array-K calls.
+        shape = np.broadcast_shapes(np.shape(vp), np.shape(kp))
+        ratio = np.divide(vp, denom, out=np.ones(shape, dtype=float),
+                          where=ok)
     if not np.all(ok):
         vv = np.broadcast_to(np.asarray(v, float), np.shape(ratio))
         KK = np.broadcast_to(np.asarray(K, float), np.shape(ratio))
-        with np.errstate(over="ignore"):
+        with np.errstate(over="ignore", under="ignore", invalid="ignore",
+                        divide="ignore"):
             # (K/v)^p >= 1 overflowing to +inf is the intended 0-limit
             ratio = np.where(ok, ratio, 1.0 / (1.0 + np.power(KK / vv, p)))
     return ratio

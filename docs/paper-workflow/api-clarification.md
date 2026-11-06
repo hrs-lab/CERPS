@@ -24,7 +24,7 @@ codebases. It has now been corrected everywhere it appeared.
 
 ## 2. The two implementations (authoritative)
 
-### A. `cerps/` — class-based framework (THIS repository, v1.1.0)
+### A. `cerps/` — class-based framework (THIS repository, v1.3.0; implementation A unchanged since v1.1.0)
 
 The primary platform. See `cerps/__init__.py`, `docs/model_spec.md`.
 

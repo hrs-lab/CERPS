@@ -53,6 +53,9 @@ def main(t_max=600.0):
     ax.set_title("growth with contact inhibition")
     ax.legend(frameon=False, fontsize=7)
 
+    if not sim.snapshots:
+        print("no snapshot available (population extinct); nothing to plot")
+        return
     snap = sim.snapshots[-1]
     pos = snap["pos"]
     x = snap["x"]

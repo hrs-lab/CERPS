@@ -61,8 +61,6 @@ _KERNEL_SRC = None
 for _c in _CANDIDATES:
     if _c and os.path.isfile(os.path.join(_c, "cerps.py")):
         _KERNEL_SRC = _c
-        if _c not in sys.path:
-            sys.path.insert(0, _c)
         break
 
 if _KERNEL_SRC is None:
@@ -80,7 +78,31 @@ if _KERNEL_SRC is None:
         "dataclass-based `cerps/` package is self-contained."
         % [c for c in _CANDIDATES if c])
 
-from cerps import run_cerps, CERPS_DEFAULTS  # noqa: E402
+# Load the external single-file kernel EXPLICITLY.  An earlier version put
+# its directory first on sys.path and used `from cerps import ...`, which made
+# the external cerps.py shadow this repository's `cerps` package for the whole
+# process (the "two CERPS implementations" defect, audit 2026-10-20).
+# Loading by file path under a distinct module name keeps both namespaces
+# intact.  The kernel's sibling modules remain importable while exec_module
+# runs, then the temporary path entry is removed.
+import importlib.util  # noqa: E402
+
+_KERNEL_PATH = os.path.join(_KERNEL_SRC, "cerps.py")
+_SPEC = importlib.util.spec_from_file_location("cerps_kernel", _KERNEL_PATH)
+if _SPEC is None or _SPEC.loader is None:
+    raise ImportError("cannot load the external CERPS kernel from %s"
+                      % _KERNEL_PATH)
+_cerps_kernel = importlib.util.module_from_spec(_SPEC)
+sys.path.insert(0, _KERNEL_SRC)
+try:
+    _SPEC.loader.exec_module(_cerps_kernel)
+finally:
+    try:
+        sys.path.remove(_KERNEL_SRC)
+    except ValueError:
+        pass
+run_cerps = _cerps_kernel.run_cerps
+CERPS_DEFAULTS = _cerps_kernel.CERPS_DEFAULTS
 
 # Locked manuscript spatial config (analysis/src/{abc,mechanism_scan}.py).
 LOCKED_BASELINE = dict(crowding=1.5, L=8.0, grid=16, n_niche=25, rho_S=2.5)

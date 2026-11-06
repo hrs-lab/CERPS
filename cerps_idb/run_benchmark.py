@@ -10,6 +10,12 @@ numba required -- runs from the CERPS repo root):
 
 from __future__ import annotations
 
+if __package__ in (None, ""):
+    raise SystemExit(
+        "This module uses package-relative imports. Run it from the "
+        "repository root as: python -m cerps_idb.run_benchmark"
+    )
+
 import argparse
 import json
 import sys

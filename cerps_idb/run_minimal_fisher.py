@@ -12,11 +12,17 @@ n_accepted=0 always -> recovery_ok=False -> O_min gate is meaningless).
 See RESULTS_real.md §0/§3 for that caveat.
 
 Run (from CERPS repo root):
-    python -u cerps_idb/run_minimal_fisher.py
+    python -u -m cerps_idb.run_minimal_fisher
 
 Writes cerps_idb/minimal_fisher.json (per-suite rank + singular values).
 """
 from __future__ import annotations
+
+if __package__ in (None, ""):
+    raise SystemExit(
+        "This module uses package-relative imports. Run it from the "
+        "repository root as: python -m cerps_idb.run_minimal_fisher"
+    )
 
 import json
 import time

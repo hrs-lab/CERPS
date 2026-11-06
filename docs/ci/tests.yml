@@ -31,7 +31,7 @@ jobs:
           python -c "import cerps; print('cerps', cerps.__version__)"
 
   standalone-harness:
-    name: standalone harness files (193 checks)
+    name: 5 standalone harnesses (200 checks)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

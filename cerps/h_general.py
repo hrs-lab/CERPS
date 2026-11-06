@@ -271,10 +271,7 @@ class ProposalGRN:
         ``(n, G, G)``.
         """
         if self.epi_gate_beta:
-            vv = np.asarray(v, float)
             gate = self._gate(-1.0, v)               # (M, G) or (n, G)
-            if vv.ndim == 1:
-                return self.beta_v[None, :, :] * gate[:, :, None]
             return self.beta_v[None, :, :] * gate[:, :, None]
         return self.beta_v
 

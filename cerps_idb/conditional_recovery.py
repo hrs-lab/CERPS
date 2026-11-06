@@ -36,9 +36,11 @@ import time
 import numpy as np
 import sys, os
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, _HERE)                       # cerps_idb/
-sys.path.insert(0, os.path.dirname(_HERE))       # repo root (for `import cerps`)
-from forward import CerpsForwardModel  # noqa: E402
+# Keep the repo root importable for standalone runs, but do NOT put this
+# package directory on sys.path: `from forward import ...` would load a
+# second, distinct module object instead of cerps_idb.forward.
+sys.path.insert(0, os.path.dirname(_HERE))
+from cerps_idb.forward import CerpsForwardModel  # noqa: E402
 
 TRUTH = np.array([0.04, 4.0, 60.0])          # [beta0, n_hill, m0]
 PRIOR_LB = np.array([0.02, 2.0, 30.0])

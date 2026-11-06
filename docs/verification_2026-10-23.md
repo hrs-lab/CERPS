@@ -135,7 +135,7 @@ homeostasis numbers match `fig4_homeostasis.csv`.
 
 | file | offending string | consequence |
 |---|---|---|
-| `cerps_sbi/__init__.py` | `C:/Users/黄荣生/Downloads/CERPS_complete_package/cerps_model/src` | the adapter imported on **exactly one machine**; everywhere else it failed at `from cerps import run_cerps` |
+| `cerps_sbi/__init__.py` | `C:/Users/<name>/Downloads/CERPS_complete_package/cerps_model/src` | the adapter imported on **exactly one machine**; everywhere else it failed at `from cerps import run_cerps` |
 | `reproduction/scripts/validate_against_cpp.py` | `CPP_DIR = "/home/z/my-project/original_repo/Cell-type transition/output"` | a Linux path that belongs to a different machine, in a Windows-developed repo |
 | `docs/paper-workflow/execution-runbook.md`, `cerps_sbi/README.md`, `docs/audit_2026-10-19.md` | 11 further absolute paths (interpreter, kernel, audit working dir) | documentation that cannot be followed by anyone else, plus the author's home directory in a **public** repository |
 

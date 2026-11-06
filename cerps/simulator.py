@@ -255,7 +255,6 @@ class Simulator:
             self.stage[grow] = PROLIF
             self.age[grow] += dt
             mitosis = (~resting) & ~die2 & ~grow
-            keep &= ~die2
 
             # senescence at mitosis
             sen_die = mitosis & senesce

@@ -315,7 +315,7 @@ class ProposalRegulation:
             lam_out = np.zeros(G)
             a_out, B_out, k_out = a, B, k
 
-        n_hill = float(n[0]) if np.ptp(n) == 0 else tuple(n.tolist())
+        n_hill = float(n[0]) if np.all(n == n[0]) else tuple(n.tolist())
         cfg = GRNConfig(
             n_genes=G,
             alpha=tuple(a_out.tolist()),

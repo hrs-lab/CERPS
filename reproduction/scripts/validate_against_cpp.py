@@ -97,7 +97,8 @@ def main():
                     - ts["prob_mean"]).tolist()
         report.append(entry)
     out = os.path.join(TABLES, "cpp_vs_python.json")
-    json.dump(report, open(out, "w"), indent=2)
+    with open(out, "w") as fh:
+        json.dump(report, fh, indent=2)
     print(json.dumps(report, indent=2)[:3000])
     print(f"\nsaved {out}")
 

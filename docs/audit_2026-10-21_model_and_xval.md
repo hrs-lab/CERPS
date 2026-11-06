@@ -321,7 +321,7 @@ run-to-run 标准差而非仅 30-run 均值。
 
 | 顺序 | 结果 |
 |---|---|
-| 只 `import cerps_sbi` | ✅ 成功，但 `cerps` 被绑定到 `C:/Users/黄荣生/Downloads/CERPS_complete_package/cerps_model/src/cerps.py` |
+| 只 `import cerps_sbi` | ✅ 成功，但 `cerps` 被绑定到 `C:/Users/<name>/Downloads/CERPS_complete_package/cerps_model/src/cerps.py` |
 | 先 `import cerps`（本仓）再 `import cerps_sbi` | ❌ `ImportError: cannot import name 'run_cerps' from 'cerps'` |
 | 先 `import cerps_sbi` 再 `from cerps import batch` | ❌ `ImportError: cannot import name 'batch' from 'cerps'` |
 | 只用本仓 `cerps` | ✅ 正常 |
@@ -332,7 +332,7 @@ run-to-run 标准差而非仅 30-run 均值。
 ### 5.2 硬编码个人绝对路径 🟠
 
 `cerps_sbi/__init__.py` 的候选路径含
-`"C:/Users/黄荣生/Downloads/CERPS_complete_package/cerps_model/src"`，
+`"C:/Users/<name>/Downloads/CERPS_complete_package/cerps_model/src"`，
 且该内核不在仓库内。本机之所以能导入，纯粹因为该个人路径恰好存在——
 **换一台机器必然失败**。
 
@@ -363,7 +363,7 @@ run-to-run 标准差而非仅 30-run 均值。
 
 ## 7. 核验脚本清单
 
-均位于 `C:/Users/黄荣生/WorkBuddy/2026-10-21-06-29-19/audit/`（仓库外，
+均位于 `C:/Users/<name>/WorkBuddy/2026-10-21-06-29-19/audit/`（仓库外，
 不污染被核验对象）：
 
 | 脚本 | 内容 | 产出 |

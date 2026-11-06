@@ -127,6 +127,11 @@ accurately instead of asserting a file that is not there.
 
 ### 2.5 Axis 5 — portability & hygiene
 
+> **Scope note (added 2026-11-06).** These conclusions describe the v1.2.1
+> tree only.  v1.3.0 recovered `docs/audit_2026-10-21_model_and_xval.md`,
+> which reintroduced machine-specific absolute paths into tracked files;
+> they were redacted on 2026-11-06.
+
 No secrets, no tokens, no files > 1 MB.  Two absolute-path-shaped strings
 in tracked files, both benign prose: `CONTRIBUTING.md` (the word "token"
 in the ruleset instructions) and `docs/paper-workflow/calibration-report.md`

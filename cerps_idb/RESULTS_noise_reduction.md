@@ -2,7 +2,7 @@
 
 **日期**：2026-11-02
 **方法**：对 `CerpsForwardModel` 加 `n_mc` 蒙特卡洛平均（`__call__` 对 K 个独立 seed 的实现做分块平均），把继承方差估计量的噪声地板压到 m0 局部信号以下，再测 per-suite Fisher 秩与 O_min。
-**代码**：`cerps_idb/forward.py`（`n_mc` 参数）、`cerps_idb/probe_noise.py`、`cerps_idb/probe_noise2.py`、结果 `probe_noise.json` / `probe_noise2.json`。
+**代码**：`cerps_idb/forward.py`（`n_mc` 参数）、`cerps_idb/probe_noise.py`、`cerps_idb/probe_noise2.py`、结果 `probe_noise2.json`（`probe_noise.py` 只输出 `probe_noise.out`）。
 
 ---
 

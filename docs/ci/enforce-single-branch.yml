@@ -1,0 +1,27 @@
+name: enforce single branch
+
+# Belt-and-braces enforcement of the "main only" policy.
+# Install by copying this file to .github/workflows/enforce-single-branch.yml
+# (web UI, or one push with a token holding "Workflows: read and write").
+# The `create` event uses the workflow file from the default branch, so this
+# definition must live on main.
+
+on:
+  create
+
+permissions:
+  contents: write
+
+jobs:
+  delete-new-branch:
+    if: github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the newly created branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "Deleting branch '$BRANCH': this repository allows only '${{ github.event.repository.default_branch }}'."
+          gh api --method DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH"

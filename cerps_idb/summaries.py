@@ -93,7 +93,7 @@ def recovery_bias_rmse(posterior_thetas: np.ndarray, theta_true: np.ndarray):
     """Mean bias vector and RMSE of the posterior mean relative to truth."""
     pts = np.atleast_2d(posterior_thetas)
     if pts.shape[0] == 0:
-        return np.full_like(theta_true, np.nan), np.nan
+        return np.full(np.asarray(theta_true, dtype=float).shape, np.nan), np.nan
     mu = pts.mean(axis=0)
     bias = mu - np.asarray(theta_true, dtype=float)
     rmse = float(np.sqrt(np.mean(bias * bias)))

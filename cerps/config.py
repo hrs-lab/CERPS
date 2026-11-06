@@ -201,7 +201,7 @@ class SpaceConfig:
     domain_radius: float = 60.0     # spherical domain, reflecting boundary
     relax: float = 0.15             # overlap relaxation fraction per step
                                     # at a nominal dt = 0.25 h (legacy)
-    relax_time: float = None        # mechanical relaxation time [h]; None
+    relax_time: float | None = None        # mechanical relaxation time [h]; None
                                     # -> derived from `relax` (see
                                     # Space.relax).  Set explicitly for
                                     # dt-independent mechanics.

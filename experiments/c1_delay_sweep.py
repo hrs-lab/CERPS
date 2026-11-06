@@ -37,7 +37,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from cerps.config import replace, legacy_config  # noqa: E402
+from dataclasses import replace  # noqa: E402
+from cerps.config import legacy_config  # noqa: E402
 from cerps.batch import run_one  # noqa: E402
 
 # 0 -> 1200 steps.  With dt = 0.25 h this spans 0 -> 300 h (12.5 days), which

@@ -28,7 +28,9 @@ repro = ["matplotlib>=3.7", "numba==0.65.0"]
 test = ["pytest>=7.0"]
 
 [tool.setuptools.packages.find]
-include = ["cerps*", "cerps_sbi*", "cerps_idb*"]
+# "cerps*" already matches cerps, cerps_sbi and cerps_idb.  cerps_sbi is
+# optional at runtime: it needs the external kernel documented in its README.
+include = ["cerps*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
