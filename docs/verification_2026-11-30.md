@@ -432,7 +432,7 @@ I=J^T\Sigma^{-1}J.
 
 ### 3.2 120 次独立重复的 Fisher 谱
 
-独立做法：固定 truth，跑 120 个不同 seed 的 16 维 summary，估计均值 \(\hat\mu\) 与协方差 \(\hat\Sigma\)，用同一组中心差分 J（common random numbers）构造 \(F=J^T W J\)。
+独立做法：固定 truth，跑 120 个不同 seed 的 16 维 summary，估计均值 \(\hat\mu\) 与协方差 \(\hat\Sigma\)，用同一组中心差分 J（common random numbers）构造 \(F=J^T W J\)。可复现脚本：`verification/fisher_replicates.py`；输出 `verification/fisher_replicates.json`（本次实测 71.7 s）。
 
 | 加权 | 奇异值 | 相对阈值 rank | 绝对 1e-4 rank |
 |---|---|---|---|

@@ -32,6 +32,17 @@ The script writes `verification/results.json` and prints a compact table.
 | L | `g` is grid-dependent: a perfect model can return g=0 because `n_near=1` | synthetic model at three grid sizes |
 | M | `p5_toycheck` is circular (data generated from the law being "confirmed") | code inspection + fit output |
 
+## Independent Fisher replicate spectrum
+
+`fisher_replicates.py` builds the 16-dimensional summary without calling the repo
+verifier, estimates `Sigma` from 120 independent runs, forms a common-random-number
+central-difference Jacobian (20 seed pairs), and reports the spectrum under four
+weightings.  Output: `verification/fisher_replicates.json`.
+
+```bash
+python verification/fisher_replicates.py
+```
+
 ## Important caveats
 
 * Section H uses a Monte Carlo estimate for G=3/4; the standard error at 4M
