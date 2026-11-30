@@ -157,62 +157,68 @@ def _trunc_normal(target, sd, rng, a=0.0, b=1.0):
     sd = 0.30 about 39% of the mass lies below 0, and the conditional
     mean of the truncated law is 0.270, not 0.081.  Neither clipping nor
     folding restores the mean (folding gives 0.248, rejection gives
-    0.270 -- both wrong).  The kernel instead *solves* for the
+    0.270 -- both wrong).  The kernel instead solves for the
     pre-truncation mean mu* such that E[N(mu*, sd) | a <= X <= b] equals
-    the requested target, then draws by rejection.  The result is a true
-    truncated normal whose mean matches phi(v) exactly, so the gaussian
-    kernel is a controlled noise-only variant of the beta / cpg kernels.
+    the requested target, then draws *exactly* from that truncated normal
+    by inversion of its CDF.
+
+    The inversion path is essential in the tails.  The previous
+    rejection implementation bracketed mu* at ``a - 12 sd``.  For a
+    target far below the mode (e.g. phi = 0.02, sd = 0.3) the truncated
+    mean at that lower bracket is already above the target, so the
+    bisection never brackets the root; rejection then exhausts its
+    budget and overwrites every pending draw with the target, collapsing
+    the variance to zero.  ``scipy.stats.truncnorm`` evaluates the
+    Mills ratio and the inverse CDF in log space and remains accurate
+    for standardised bounds of order 100, so both the solve and the draw
+    are stable here.
     """
     target = np.asarray(target, float)
     shape = target.shape
-    t = target.ravel()
-    out = np.empty_like(t)
+    t = np.clip(target.ravel(), a, b)
     if sd <= 0:
-        return np.clip(target, a, b)
-    # elements whose truncation is negligible need no correction
-    far = (t - a > 6.0 * sd) & (b - t > 6.0 * sd)
-    mu = t.copy()                           # pre-truncation mean
+        return t.reshape(shape)
+
+    # Far-from-both-bounds elements are untruncated to machine precision;
+    # keeping mu = target there avoids an unnecessary root solve.
+    far = (t - a > 8.0 * sd) & (b - t > 8.0 * sd)
+    mu = t.copy()
     need = ~far
     if need.any():
         tn = t[need]
-        lo = np.full(tn.shape, a - 12.0 * sd)
-        hi = np.full(tn.shape, b + 12.0 * sd)
-        # bisection on the monotone map mu -> truncated mean; 1e-7*sd
-        # accuracy is far below Monte-Carlo noise, so ~25 iterations
-        # suffice and we stop as soon as every element has converged
-        m = tn.copy()
-        for _ in range(40):
+        # Many cells share the same phi (same gene, same mother state), so
+        # solve once per distinct target rather than once per cell.
+        uniq, inv = np.unique(tn, return_inverse=True)
+        # A 100-sigma bracket always contains the root: at mu = a - 100 sd
+        # the truncated mean is a + O(sd/100), below any target > a.
+        lo = np.full(uniq.shape, a - 100.0 * sd)
+        hi = np.full(uniq.shape, b + 100.0 * sd)
+        m = uniq.copy()
+        for _ in range(35):
             tm = _trunc_mean(m, sd, a, b)
-            too_low = tm < tn
+            too_low = tm < uniq
             lo = np.where(too_low, m, lo)
             hi = np.where(too_low, hi, m)
             m = np.where(too_low, 0.5 * (m + hi), 0.5 * (m + lo))
-            if np.max(hi - lo) < 1e-7 * max(sd, 1e-12):
+            if np.max(hi - lo) < 1e-9 * max(sd, 1e-12):
                 break
-        mu[need] = m
-    # single rejection pass over all elements
-    pending = np.ones(t.shape, bool)
-    val = np.empty_like(t)
-    for _ in range(200):
-        if not pending.any():
-            break
-        z = rng.normal(mu[pending], sd)
-        ok = (z >= a) & (z <= b)
-        idx = np.flatnonzero(pending)
-        val[idx[ok]] = z[ok]
-        pending[idx[ok]] = False
-    if pending.any():                    # pathologically small acceptance
-        val[pending] = np.clip(t[pending], a, b)
-    return val.reshape(shape)
+        mu[need] = m[inv]
+
+    from scipy.stats import truncnorm
+    al = (a - mu) / sd
+    bl = (b - mu) / sd
+    val = truncnorm.rvs(al, bl, loc=mu, scale=sd, size=t.shape,
+                        random_state=rng)
+    val = np.asarray(val, float).reshape(shape)
+    # exact endpoints are degenerate; preserve them without a root solve
+    val = np.where(target <= a, a, val)
+    val = np.where(target >= b, b, val)
+    return np.clip(val, a, b)
 
 
 def _trunc_mean(mu, sd, a=0.0, b=1.0):
-    """E[N(mu, sd) | a <= X <= b] (vectorised)."""
-    from scipy.special import ndtr
-    al = (a - mu) / sd
-    bl = (b - mu) / sd
-    pa = np.exp(-0.5 * al * al) / np.sqrt(2.0 * np.pi)
-    pb = np.exp(-0.5 * bl * bl) / np.sqrt(2.0 * np.pi)
-    denom = ndtr(bl) - ndtr(al)
-    denom = np.where(denom < 1e-300, 1e-300, denom)
-    return mu + sd * (pa - pb) / denom
+    """E[N(mu, sd) | a <= X <= b] (vectorised, stable in both tails)."""
+    from scipy.stats import truncnorm
+    al = (a - np.asarray(mu, float)) / sd
+    bl = (b - np.asarray(mu, float)) / sd
+    return truncnorm.mean(al, bl, loc=mu, scale=sd)

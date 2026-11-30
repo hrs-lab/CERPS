@@ -15,7 +15,12 @@
 - `grn.n_hill`：**中等可辨识**（奇异值 225.6，约为 beta0 的 8×10⁻⁴）
 - `epi.m0`（Q3 表观继承核轴）：**局部 sloppy**，奇异值 5.3×10⁻⁴，约为 beta0 的 2×10⁻⁹，**rank 缺口的根源**
 
-即 **Fisher rank = 2/3**，结构性不可辨识律（`distance_decompose` 的 `g`）在 12 维观测下塌到 **g ≈ 0**（无残余不可辨识流形）。这与 P5 重置扩散模型中 `g ≍ min{εm^{-3/2}, m^{-2}}` 的"硬性不可辨识律"**不是同一种现象**——详见 §4 与 §5。
+即 **Fisher rank = 2/3**，结构性不可辨识律（`distance_decompose` 的 `g`）在 **16 维观测**（3 static + 9 lineage + 4 inheritance）下塌到 **g ≈ 0**（无残余不可辨识流形）。这与 P5 重置扩散模型中 `g ≍ min{εm^{-3/2}, m^{-2}}` 的"硬性不可辨识律"**不是同一种现象**——详见 §4 与 §5。
+
+> **Audit 2026-11-30 caveat.** The `g ≈ 0` below is a grid artifact (`n_near=1`), not evidence of
+> "no residual unidentifiability manifold". `g` is scale/grid-dependent and cannot be used as a
+> structural law; see `docs/verification_2026-11-30.md` §4. The rank 2/3 is a 3-seed Fisher
+> artifact; with 120 repeats, unweighted rank=1 and correct 1/sigma^2 rank=2.
 
 > ⚠️ **诚实红线**：本仓库 `recover` 子基准报 `n_accepted=0 / rmse=nan`，**绝不能**解读为"模型不可辨识"。零接受源于 ABC 阈值 `eps=0.3` 远小于"单次随机实现噪声 × 权重尺度"（实测距离中位数 2.545、权重范数 18.26），连真值本身的单次实现都进不了接受域。可辨识性的权威结论以 **Fisher（rank=2）+ decompose（g≈0）** 为准，recovery 仅暴露方法论参数失配（见 §3）。
 

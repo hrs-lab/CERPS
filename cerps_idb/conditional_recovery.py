@@ -48,6 +48,13 @@ PRIOR_UB = np.array([0.08, 8.0, 120.0])
 
 
 def inherit_vec(fm, beta0, nhill, m0, seed, n_mc):
+    # The forward model owns the actual Monte-Carlo count; ``n_mc`` is a
+    # required declaration so a caller cannot silently profile at n_mc=16
+    # while believing it is at 8 (the old version accepted the argument but
+    # never used it).
+    fm_n_mc = getattr(fm, "n_mc", None)
+    if fm_n_mc is not None and int(fm_n_mc) != int(n_mc):
+        raise ValueError(f"fm.n_mc={fm_n_mc} but n_mc={n_mc} was requested")
     theta = np.array([float(beta0), float(nhill), float(m0)])
     b = fm(theta, seed=int(seed))
     return np.asarray(b["inheritance"], dtype=float).ravel()

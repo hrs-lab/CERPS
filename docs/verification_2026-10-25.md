@@ -72,7 +72,7 @@ described in §4); the highlights:
 | C10 | sister_corr (beta copula): rho=0.6 -> 0.5962; rho=0 -> 0.0035 | as claimed | pass |
 | C10b | sister_corr on cpg(moment) == theory `(Phi_2(z_q,z_q;rho)-q^2)/(q(1-q))` | 0.3926 vs 0.3926 | pass |
 | C11 | default `dt*lambda = 0.953` | 0.953461 | pass |
-| C12 | boundary mismatch 5.9/12.6/19.4% of `[0,3]^G` | 6.23 / 12.83 / 19.05% | pass |
+| C12 | boundary mismatch of `[0,3]^G` | measured 6.22 / 12.83 / 19.02% (G=2 analytic; G=3/4 MC); the claimed 5.9/12.6/19.4% was a miscalculation (erratum 2026-11-30) | corrected |
 | C13 | M2 `ProposalGRN.from_native` bit-exact vs native GRN | max abs err 0.0 | pass |
 | C13b | `from_native` refuses `product` + `b_base != 1` | ValueError as documented | pass |
 
@@ -82,7 +82,7 @@ independent pass:**
 
 1. **C7 (sharp limit)** was first run over random off-diagonal cells and
    "failed" with tau error 2.0.  Cause: those cells sit in the box-vs-curve
-   *disagreement* region quantified by C12 (5.9/12.6/19.4%), where the two
+   *disagreement* region quantified by C12 (6.22/12.83/19.02%), where the two
    classification rules are *defined* to differ — and cells within O(1/p)
    of `S = K` are not yet sharp at any finite p.  Corrected method: compare
    only cells classified identically by both rules, away from the boundary

@@ -94,7 +94,7 @@ def resolve_K(cfg_rates, grn):
     The two rules can still disagree off the diagonal: the legacy rule is
     a conjunction of per-gene thresholds (a box in x-space), whereas the
     product rule is a curved region.  Measured over the cube [0,3]^G the
-    disagreement covers 5.9% (G=2), 12.6% (G=3) and 19.4% (G=4) -- unavoidable
+    disagreement covers 6.22% (G=2), 12.83% (G=3) and 19.02% (G=4) -- unavoidable
     for any single-threshold smoothing of a box, and one reason to run the
     continuous mode on the *engine* side (rate_mode="legacy") whenever a
     Table-3-comparable number is required.
@@ -196,7 +196,12 @@ def rates(grn, x, u, cfg_rates, div_count, Q_soft, rho_local=None,
     kappa = r.kappa0 * (1.0 + HnS)
     mu = np.full(n, r.mu0)
     tau = r.tau0 * (0.5 + 0.5 * HS)
-    senesce = (div_count + 1.0) >= r.max_div_ta
+    # The simulator increments the counter by (1 - HS) at mitosis, not by 1.
+    # Using div_count + 1 here flags a cell that has *already* become stem-like
+    # at div_count = 14 as senescent, even though its actual increment is
+    # ~0; the legacy rule (label != 0) explicitly exempts SC cells.  Evaluate
+    # senescence with the same increment the simulator will apply.
+    senesce = (div_count + (1.0 - HS)) >= r.max_div_ta
     return beta, kappa, mu, tau, senesce
 
 

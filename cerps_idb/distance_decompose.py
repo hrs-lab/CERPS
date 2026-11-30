@@ -16,6 +16,18 @@ Given a forward model, a truth ``y_obs``, and a prior grid of ``theta`` samples:
 Interpretation: ``g -> 0`` => failure is adequacy-dominated (the real CERPS case);
 ``g -> 1`` => failure is identifiability-dominated. Reporting ``g`` honestly is
 exactly the discipline the flagship program demands (see 纲领 §8 red line 1).
+
+**Audit caveat (2026-11-30): ``g`` is a heuristic, not a structural constant.**
+``d_adeq`` is a best-fit residual in summary space; ``d_id_prime`` is a
+parameter-space spread normalised by prior width.  They are different kinds of
+dimensionless number, and their sum is not invariant under rescaling the
+summary weights, changing the grid resolution, or changing ``delta``.  A
+perfect synthetic model evaluated on a random grid can return ``g = 0`` with
+``n_near = 1`` merely because no second grid point falls within
+``(1+delta) d_adeq``; that is grid resolution, not "adequacy domination".
+Do not use ``g`` as a theorem or as a headline quantity.  Use a profile-
+likelihood confidence-volume ratio (with a calibrated chi-square threshold)
+when a scale-invariant decomposition is required.
 """
 
 from __future__ import annotations

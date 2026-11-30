@@ -85,10 +85,14 @@ class CerpsForwardModel(ForwardModel):
                     {0,1,3}  (the signature a lineage-barcode experiment yields)
         'inheritance' = per-gene [sqrt Var(daughter - phi(mother)),
                     sqrt Var(sister - sister)] -- the standard deviations of the
-                    beta inheritance kernel.  Because Var[u] = phi(1-phi)/(m0+1)
-                    is MONOTONIC in epi.m0, this block is the clean,
-                    fate-independent observable that makes epi.m0 identifiable
-                    where the endpoint/lineage snapshots alone cannot.
+                    beta inheritance kernel.  Var[u] = phi(1-phi)/(m0+1) is
+                    monotonic in epi.m0, so this block *contains* the m0 signal;
+                    it is not, however, a clean m0-only observable in finite
+                    samples: beta0 changes division timing and hence the residual
+                    around phi(mother), and its Jacobian column can dominate the
+                    m0 column by ~3 orders of magnitude.  Treat the block as
+                    necessary but not sufficient; local Fisher on it alone is
+                    beta0-dominated (see docs/verification_2026-11-30.md).
 
     'timeseries'/'spatial' blocks are intentionally left empty (not produced by
     a single endpoint run), so the minimal-observation sweep honestly shows what

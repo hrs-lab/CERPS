@@ -33,9 +33,11 @@ dx_i/dt = a_i(u_i, eta_i) * (rho_i + (1-rho_i) H+(x_i; s_ii))
 
 Two cross-term compositions are available (`GRNConfig.regulation`):
 `"product"` (default, the form above; identical to the additive one for
-`B_ij in {0,1}` and G = 2) and `"additive"` (`SUM_j B_ij H-(x_j)`, the
-paper's textual form, in which `b_i` is not applied).  `b_i = 1` unless
-`GRNConfig.b_base` is given.
+`B_ij in {0,1}`, G = 2, **all off-diagonal edges present (full mutual
+repression), and `b_base = 1`**, i.e. `b_i = 1`; with a non-unit `b_base`
+the two forms differ even at G = 2) and `"additive"`
+(`SUM_j B_ij H-(x_j)`, the paper's textual form, in which `b_i` is not
+applied).  `b_i = 1` unless `GRNConfig.b_base` is given.
 
 with the exponential-form noise-modulated expression rate
 
@@ -69,9 +71,9 @@ actually feeds in** (`simulator.py`) is the pure Hill activation
 the production term of Sec. 1.  This is a modelling choice (a sharper,
 threshold-like mark response), not a typo: the `rho` mixture was introduced
 for the expression ODE only.  Fixed point `u* = (w0+w1 act)/(w0+w1 act+e0+e1(1-act))`
-increases with `act_i`; relaxation rate `w0+w1 act + e0+e1(1-act)` (with the
-defaults `w1 = e1` this is the constant `w0+w1+e0+e1 = 0.14 /h`, i.e. a
-~7.1 h timescale, slower than the GRN timescale `k_i ~ 1 /h`).  **[legacy]**
+increases with `act_i`; relaxation rate `w0+w1 act + e0+e1(1-act)`.  With the
+defaults `w1 = e1` this rate is the constant `w0+e0+w1 = 0.08 /h`, i.e. a
+~12.5 h timescale, slower than the GRN timescale `k_i ~ 1 /h`.  **[legacy]**
 disabled (`EpiConfig.continuous=False`); the paper freezes `u` between
 divisions.
 
@@ -124,6 +126,14 @@ At mitosis the mother is replaced by two daughters.
     Var[x_daughter | x] = alpha * x * (1-f) / (f * V)
     ```
 
+    These identities hold for the **count model** `n = V x` before integer
+    rounding.  The code uses `n_i = round(V x_i)`, so the exact mean is
+    `n/(fV)`, not `x`; the relative bias is `O(1/(Vx))`.  For `alpha = 0`
+    the draw is the single rounded value `round(f n)/(f V)`, which can be
+    visibly biased at small `f` (e.g. `f=0.123`, `n=100` gives 0.4878
+    instead of 0.5).  Do not quote `E[x]=x` outside the unrounded count
+    model.
+
     so `alpha = 0` is deterministic, `alpha = 1` the exact binomial draw,
     `alpha > 1` a beta-binomial (over-dispersed, clustered segregation) and
     `0 < alpha < 1` a variance-matched normal approximation (under-dispersed,
@@ -160,9 +170,10 @@ and `H_S(v) = v^p/(K^p + v^p)` a steep Hill switch (default p=12).  With
 boundary coincides with the legacy box on the diagonal (K=0.25 for G=2,
 0.125 for G=3, 0.0625 for G=4); the two rules still differ off the
 diagonal -- the legacy rule is a box, the product rule a curved region --
-and the mismatch grows with G: **5.9% / 12.6% / 19.4%** of the cube
-`[0,3]^G` for G = 2 / 3 / 4 (measured, unavoidable for any
-single-threshold smoothing of a box).
+and the mismatch grows with G: **6.22% / 12.83% / 19.02%** of the cube
+`[0,3]^G` for G = 2 / 3 / 4 (G=2 by analytic integration; G=3/4 by Monte
+Carlo with 4M/2M draws; the earlier 5.9/12.6/19.4% figures were a
+miscalculation and are superseded).
 
 ```
 beta  = beta0 * [1 - H_S(S) * (1 - theta0/(theta0 + Q_soft))] * CI(rho)

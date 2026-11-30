@@ -1,0 +1,202 @@
+{
+  "ou_euler_zeta_1.0": {
+    "theory": 1.1428571428571428,
+    "mc": 1.1431251941084304,
+    "rel_error": 0.00023454484487664407,
+    "exact_scheme_mc": 1.0014947725145202,
+    "exact_scheme_rel_error": 0.0014947725145202373
+  },
+  "ou_euler_zeta_0.25": {
+    "theory": 2.0,
+    "mc": 1.99804043594174,
+    "rel_error": 0.0009797820291299608,
+    "exact_scheme_mc": 1.0041065862510992,
+    "exact_scheme_rel_error": 0.004106586251099165
+  },
+  "epi_act_0.0": {
+    "lambda": 0.08,
+    "u_star": 0.125,
+    "du_at_u_0.37": -0.019599999999999996,
+    "lambda_times_gap": -0.0196,
+    "identity_error": 3.469446951953614e-18
+  },
+  "epi_act_1.0": {
+    "lambda": 0.07999999999999999,
+    "u_star": 0.875,
+    "du_at_u_0.37": 0.04039999999999999,
+    "lambda_times_gap": 0.04039999999999999,
+    "identity_error": 0.0
+  },
+  "beta_moments": {
+    "mean_formula": 0.4,
+    "mean_quad": 0.39999999999999974,
+    "mean_mc": 0.4000226137465099,
+    "var_formula": 0.003934426229508197,
+    "var_quad": 0.003934426229508193,
+    "var_mc": 0.003938613423705893
+  },
+  "cpg_vs_beta": {
+    "mean_cpg": 0.40009721311475405,
+    "var_cpg": 0.003935577548110798,
+    "var_theory": 0.003934426229508197,
+    "skew_beta": 0.1028555186543494,
+    "skew_binomial": 0.052270837348931676
+  },
+  "mechanistic_fixed_point": {
+    "affine": 0.14285714285714288,
+    "beta": 0.13247548775420526,
+    "relative_difference": 0.07836661165724275,
+    "documented_0.143_vs_0.132": [
+      0.14285714285714288,
+      0.13247548775420526
+    ]
+  },
+  "trunc_normal_0.02_0.3": {
+    "mean": 0.020027613614353977,
+    "var": 0.00039937167342813306,
+    "min": 6.950536493022241e-07,
+    "max": 0.24687346783082909,
+    "fraction_at_target": 0.0
+  },
+  "trunc_normal_0.5_0.5": {
+    "mean": 0.4991185559703647,
+    "var": 0.07294464143125497,
+    "min": 1.7645712914293732e-05,
+    "max": 0.9999868656901247,
+    "fraction_at_target": 0.0
+  },
+  "trunc_normal_0.98_0.3": {
+    "mean": 0.9799596968763994,
+    "var": 0.0003997294148699488,
+    "min": 0.7736381352096746,
+    "max": 0.9999998429480472,
+    "fraction_at_target": 0.0
+  },
+  "partition_alpha_0.0": {
+    "mean": 0.5,
+    "var": 0.0,
+    "first_draw": 0.5,
+    "theory_var": 0.0
+  },
+  "partition_alpha_1.0": {
+    "mean": 0.49980555,
+    "var": 0.0025131322548587755,
+    "first_draw": 0.52,
+    "theory_var": 0.0025
+  },
+  "partition_alpha_2.0": {
+    "mean": 0.5000009000000001,
+    "var": 0.005017837088375441,
+    "first_draw": 0.45,
+    "theory_var": 0.005
+  },
+  "partition_f_0.3_alpha_1": {
+    "mean": 0.5002991666666666,
+    "var": 0.005830884098170491,
+    "first_draw": 0.5,
+    "theory_var": 0.005833333333333333
+  },
+  "partition_alpha_0_rounding_f_0.123": {
+    "first_draw": 0.4878048780487805,
+    "E_x_target": 0.5,
+    "relative_bias": -0.024390243902439046
+  },
+  "g2_product_vs_legacy": {
+    "max_abs_error": 0.0
+  },
+  "product_vs_additive_b_base_2": {
+    "max_abs_difference": 0.8852691218130313
+  },
+  "boundary_G2_analytic": {
+    "fraction": 0.062220343374693274
+  },
+  "boundary_G3_mc": {
+    "fraction": 0.1286005
+  },
+  "boundary_G4_mc": {
+    "fraction": 0.190016
+  },
+  "cfl_substeps": {
+    "cfl": 0.390625,
+    "n_sub": 3,
+    "sub_cfl": 0.13020833333333334,
+    "stable": true
+  },
+  "trilinear_linear_field": {
+    "max_abs_error": 5.684341886080802e-14,
+    "max_weights_sum_error": 0.0
+  },
+  "senescence_boundary": {
+    "stem_like_at_14.9_senesces": false,
+    "ta_like_at_14.0_senesces": true
+  },
+  "fisher_weight": {
+    "precision_fisher": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.4444444444444444
+      ]
+    ],
+    "std_flag_fisher": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.4444444444444444
+      ]
+    ],
+    "old_interpretation_fisher": [
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.0,
+        1.3333333333333333
+      ]
+    ]
+  },
+  "g_synthetic_n_grid_100": {
+    "g": 0.0,
+    "d_adeq": 0.19928980151889666,
+    "d_id_prime": 0.0,
+    "n_near": 1
+  },
+  "g_synthetic_n_grid_800": {
+    "g": 0.0,
+    "d_adeq": 0.03679953459768318,
+    "d_id_prime": 0.0,
+    "n_near": 1
+  },
+  "g_synthetic_n_grid_4000": {
+    "g": 0.0,
+    "d_adeq": 0.03679953459768318,
+    "d_id_prime": 0.0,
+    "n_near": 1
+  },
+  "p5_toycheck": {
+    "rows": [
+      {
+        "general_exponent_claim": 1.5,
+        "fitted_general": -1.5005257198474704,
+        "fitted_reversible": -2.998847485549246,
+        "ratio_rev_over_gen": 1.9985312120168666,
+        "claim_consistent": true
+      },
+      {
+        "general_exponent_claim": 2.0,
+        "fitted_general": -1.9993159727364442,
+        "fitted_reversible": -4.000424260345199,
+        "ratio_rev_over_gen": 2.0008964640390774,
+        "claim_consistent": true
+      }
+    ],
+    "note": "synthetic data are generated from W_gen=m^-p, W_rev=m^-2p; the fit can only recover the exponents it was given"
+  }
+}

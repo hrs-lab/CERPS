@@ -25,10 +25,12 @@ def pilot_weights(fm, prior_lb, prior_ub, suite: list | None = None,
                   n_pilot: int = 300, seed: int = 0) -> np.ndarray | None:
     """Empirical per-component inverse-std weights from prior draws.
 
-    Returns a weight vector ``w`` so that the standardised distance is expressed
-    in units of combined empirical standard deviations. This is robust to the
-    intrinsic stochasticity of a simulator (a 2-point std blows up when two
-    draws happen to be close; a pilot std does not).
+    Returns a weight vector ``w = 1/sd`` so that the standardised distance is
+    expressed in units of combined empirical standard deviations. This is
+    appropriate for :func:`weighted_distance`, but **not** by itself a Fisher
+    precision: the Gaussian Fisher information requires ``1/sd**2``.  Pass
+    ``fisher_local.fisher_identifiability(..., weight=w, weight_is_std=True)``
+    (or square ``w`` explicitly) when using these weights as precisions.
     """
     rng = np.random.default_rng(seed)
     lb = np.asarray(prior_lb, dtype=float)

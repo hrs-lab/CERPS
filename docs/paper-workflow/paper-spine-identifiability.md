@@ -10,6 +10,13 @@
 > not unidentifiability-dominated** (`calibration-report.md` §2.2: Klf1:Cebpa ratio 24.8 % + committed
 > bins 43 % of d²; target-construction artefacts only 3.3 % + 1.7 %). The spine must **never** claim
 > the ABC failure is "pure sloppiness/unidentifiability." We claim two distinct, both-true things:
+>
+> **Audit 2026-11-30 (load-bearing correction).** `g` is a scale/grid-dependent heuristic, not a
+> structural constant; a perfect synthetic model returns `g=0` with `n_near=1` merely because the
+> grid has no second near point. `m*` is **not implemented** anywhere in the repository.
+> `p5_toycheck.py` is a tautology (data generated from `W_gen=m^-p`, `W_rev=m^-2p`), not a test of P5.
+> P5 remains an external theorem (Huang, *J. Stat. Phys.*, under review). Do not use `g`, `m*`, or
+> "O_min closes" as paper results without the corrections in `docs/verification_2026-11-30.md` §4–§5.
 > (i) coarse single-cell summaries cannot pin down a mechanistic model **because the model lacks the
 > structure** (adequacy), and (ii) the *irreducible residual* unidentifiability is **theoretically
 > bounded** by the P5 law. These are complementary, not the same.
@@ -102,7 +109,7 @@ work (Schiebinger/Theis OT,张学工/江瑞 foundation models): those *assume* s
 |---|---|---|---|
 | `g` (unidentifiability fraction) | `distance_decompose.py` | `d_id' / (d_id' + d_adeq)` — how much of the distance floor is *irreducible* vs *adequacy* | **R0-fig**: the empirical `g` vs the P5-predicted lower bound |
 | `𝒪_min` (minimal observable set) | `minimal_observation.py` | smallest observable suite that closes identifiability (sweep over static / lineage / time-series / spatial / inheritance) | **R0-fig**: `𝒪_min = {static, lineage}` on the toy; on the real CERPS the **structural** `𝒪_min ⊇ {inheritance}` (inheritance = the only block carrying `m0` info in expectation, hence structurally necessary; but its empirical Fisher is β₀-transient-dominated, ~900×, so `m0` needs conditional estimation); naive joint rank is ill-conditioned at m0=60 (condition ~10⁸) |
-| `m*` | `p5_toycheck.py` | critical moment order from the P5 law | **Theory**: connects data-collection effort to identifiability |
+| `m*` | `p5_toycheck.py` (exponent-doubling only; **`m*` not implemented**) | critical moment order from the P5 law | **Theory**: connects data-collection effort to identifiability; currently a documented target, not a computed result |
 
 **Smoke-test results already achieved (synthetic model):** recovery RMSE 0.057; `O_min = ['static','lineage']`
 (clean demonstration that *adding lineage closes the gap*); P5 reversible/irreversible exponent ratio

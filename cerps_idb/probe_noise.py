@@ -72,7 +72,8 @@ t0 = time.time()
 from cerps_idb import summaries as S
 w = S.pilot_weights(fm, lb, ub, suite=fm.block_names, n_pilot=200, seed=0)
 fW = FL.fisher_identifiability(fm, base, suite=fm.block_names, n_seed=1,
-                               prior_lb=lb, prior_ub=ub, weight=w)
+                               prior_lb=lb, prior_ub=ub, weight=w,
+                               weight_is_std=True)
 out["weighted_full_suite"] = {
     "rank": fW["rank"],
     "sv": [float(x) for x in fW["singular_values"]],

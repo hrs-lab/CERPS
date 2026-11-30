@@ -2,6 +2,12 @@
 
 **日期**：2026-11-01
 **承接**：`RESULTS_real.md`（修正版真实基准，rank=2/3，O_min=None，m0 是瓶颈）
+
+> **Audit 2026-11-30 erratum.** The 3-seed `rank=2` quoted below is a finite-difference
+> noise artifact. With 120 independent repeats, the unweighted Fisher is rank=1 and the
+> correct `1/sigma^2` Fisher is rank=2; m0 is **practically sloppy**, not structurally
+> unidentifiable. The old `pilot_weights` used `1/std` (not `1/std^2`), so the weighted
+> "beta0 explosion" is also superseded. See `docs/verification_2026-11-30.md` §3.
 **目标**：实现 `epi.m0`（beta 继承核）的专用观测块，验证 O_min 能否闭合（rank→3）
 **结论**：继承块**实现成功且理论敏感**，但 O_min 在真实先验 `[30,120]` 下**仍 = None**——m0 是**局部 sloppy（参数尺度效应）**，非观测块缺失。信号/噪声比 = 0.14，确诊。
 
@@ -80,7 +86,7 @@
 m0 ∈ [5,25]、truth=12 时，m0 奇异值从 0.004（[30,120]）升到 **0.718（×180）**。→ 继承块**确实在捕捉 m0 信号**；尺度缩窄后局部灵敏度相对噪声增大。但加权 Fisher 被 beta0 方向（sv 2.2e6，继承方差的 MC 噪声对 beta0 极敏）主导，阈值过高，rank 仍=2。
 
 ### 4.3 加权 Fisher 陷阱（方法论警告）
-`pilot_weights` 给 inheritance 维度极重权重（权重范数 232），放大了 inheritance 维度的 beta0 灵敏度（beta0→细胞数→nev→MC 噪声地板→inherit_std 波动被误读为信号），使 full suite 的 beta0 sv 从 271151 暴增到 2.37e6，阈值随之升高，n_hill 被判掉（rank 误显为 1）。**无权重 Fisher 排除了该陷阱**（§3），确认 rank=2 是真实的（m0 漏）。
+`pilot_weights` 给 inheritance 维度极重权重（权重范数 232），放大了 inheritance 维度的 beta0 灵敏度（beta0→细胞数→nev→MC 噪声地板→inherit_std 波动被误读为信号），使 full suite 的 beta0 sv 从 271151 暴增到 2.37e6，阈值随之升高，n_hill 被判掉（rank 误显为 1）。**无权重 Fisher 排除了该陷阱**；但 3-seed 的 rank=2 本身是有限差分噪声。120 次独立重复后，无权重 rank=1，正确 `1/sigma^2` 加权 rank=2；m0 仍是 practical sloppy，不是结构不可辨识。见 `docs/verification_2026-11-30.md` §3。
 
 → 对"方差估计量"（inherit_std 携带 MC 噪声）做 Fisher 灵敏度分析需谨慎：应先用多次 seed 平均 y_obs 降噪，或用相对灵敏度/分块 Fisher，避免把"估计量的方差随参数变化"误读为"参数灵敏度"。
 

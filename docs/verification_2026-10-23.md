@@ -88,7 +88,9 @@ code is v1.2.0.  Item-by-item:
 2. **§2a** claimed `act_i = rho_i + (1-rho_i) H+(x_i)`; `simulator.py:152`
    feeds `H+(x_i)` only.  A modelling choice, but an *undocumented* one.
 3. **§2a** "timescale 1/(w0+w1+e0+e1) ~ 10-100 h" — with the defaults the
-   relaxation rate is the constant `w0+w1+e0+e1 = 0.14 /h` → **7.1 h**.
+   relaxation rate is the constant `w0+e0+w1 = 0.08 /h` → **12.5 h**
+   (erratum 2026-11-30: the earlier `0.14 /h`/7.1 h double-counted `w1`;
+   at `act=1` the erasure term `e1(1-act)` is zero).
 4. **§2b** described `cpg` only as the mechanistic maintain/de-novo rule;
    the code default is `cpg_mode="moment"`, and `sister_corr` was absent.
 5. **§3** "Var = x/(V f(1-f)) / 4" — this is symmetric in `f`, but the
@@ -172,7 +174,7 @@ and it was left untouched.
 | 2.4 | 7026→7096, 176.3→176.9 | `README.md` |
 | 2.3 | counts 11/11, 60/60 → 61/93/19/18 = 191 + M2 V1–V7 | `docs/validation_report.md` |
 | 2.3 | spec rewritten to v1.2.0: `a_tf`, `cpg_mode`/`sister_corr`, `alpha` + corrected partitioning variance, complementary `1-K`, `relax_time`, `field_interp`, `sphere_mask`, P6/P8, corrected timescale, measured boundary mismatch | `docs/model_spec.md` |
-| 2.2 | "~8%" → measured 5.9/12.6/19.4% | `cerps/rates.py` |
+| 2.2 | "~8%" → measured 6.22/12.83/19.02% (erratum 2026-11-30; earlier 5.9/12.6/19.4% was a miscalculation) | `cerps/rates.py` |
 | 2.5 | env-var/relative kernel resolution + explicit `ImportError`; `CELLTYPE_CPP_DIR` env var; 11 doc paths de-personalised | `cerps_sbi/__init__.py`, `reproduction/scripts/validate_against_cpp.py`, 3 docs |
 | 2.6 | packaging metadata | `pyproject.toml` |
 | 2.7 | CI running pytest **and** all five standalone harnesses | prepared, content in §6; blocked from commit by GitHub's PAT policy (§4b) |

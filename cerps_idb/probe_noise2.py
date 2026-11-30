@@ -62,7 +62,8 @@ print(f"    sv={[round(x,5) for x in fI['singular_values']]} "
 print("[Q2] weighted full suite (n_mc=64) ...", flush=True)
 t0 = time.time()
 fW = FL.fisher_identifiability(fm, base, suite=fm.block_names, n_seed=1,
-                              prior_lb=lb, prior_ub=ub, weight=w)
+                              prior_lb=lb, prior_ub=ub, weight=w,
+                              weight_is_std=True)
 rs, fl = rank_self(fW)
 out["weighted_full"] = {
     "sv": [float(x) for x in fW["singular_values"]],

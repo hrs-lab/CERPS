@@ -20,6 +20,13 @@ representative regimes (p = 1.5 and p = 2).
 
 Caveat (honesty flag): the *absolute* constants (3/2, 2, 3, 4) come from the
 full proof; this surrogate only validates the exponent-doubling relation.
+**More importantly, it is a tautology, not a test of P5**: the synthetic data
+are generated with W_gen = m^{-p} and W_rev = m^{-2p}, i.e. from the very
+relation being "confirmed". It can only verify that the log-log estimator
+recovers exponents it already put in; it cannot detect a wrong P5 exponent.
+P5 itself is an external theorem (Huang, J. Stat. Phys., under review) and is
+*not* proved or independently checked anywhere in this repository. Do not cite
+this script as evidence for P5.
 """
 
 from __future__ import annotations

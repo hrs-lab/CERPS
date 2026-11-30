@@ -1,5 +1,7 @@
 # CERPS
 
+> **Audit 2026-11-30:** `g` is a scale/grid-dependent heuristic, `m*` is **not implemented**, and P5 is an external theorem (not proved in this repository). See `docs/verification_2026-11-30.md` and `docs/literature_review_2026-11-30.md` before using the identifiability claims.
+
 **C**oupled **E**pigenetic–**R**egulatory–**P**opulation–**S**patial model —
 a general framework for simulating cell differentiation, reprogramming and
 tissue growth, built as a faithful, fully validated extension of the
@@ -29,8 +31,8 @@ This repository contains two parts:
 
 3. **`cerps_idb/`** — the **identifiability benchmark**: turns the observed
    ABC-SMC calibration failure into a reproducible program that measures the
-   unidentifiability fraction `g`, the critical moment order `m*`, and the
-   minimal observable set `O_min` (see
+   heuristic unidentifiability fraction `g`, the conditional minimal
+   observable set `O_min` (the critical moment order `m*` is not implemented; see
    `docs/paper-workflow/paper-spine-identifiability.md`).
 
 ---
@@ -168,7 +170,7 @@ docs/
                         snapshot, superseded findings are NOT re-validated)
   validity_matrix.md    mechanism x regime x switches x bias lookup table
   paper-workflow/       methodology set for turning CERPS into a paper
-cerps_idb/              identifiability benchmark (g, m*, O_min) + archived runs
+cerps_idb/              identifiability benchmark (heuristic g, conditional O_min; m* not implemented) + archived runs
 cerps_sbi/              adapter over the external CERPS_complete_package
                         kernel (set $CERPS_SRC to its src/; $CERPS_PKG is
                         only a shell convenience variable -- see its README)
@@ -241,7 +243,8 @@ Every piece of work that had accumulated outside the repository is now on `main`
   DAG while the newer, strictly larger `main` tree is kept byte-identical
   (the branch had 0 unique paths). All other historical refs were already
   ancestors of, or merged into, `main`. No second branch remains.
-* **`cerps_idb/`** -- the identifiability benchmark (`g`, `m*`, `O_min`):
+* **`cerps_idb/`** -- the identifiability benchmark (heuristic `g`, conditional
+  `O_min`; `m*` is not implemented):
   synthetic forward model, ABC recovery, distance decomposition, local
   Fisher / profile analysis and the archived verification runs, plus
   5 new pytest cases in `tests/test_cerps_idb.py`.
@@ -302,7 +305,7 @@ the code's own claims held, but the *documentation and packaging* had drifted:
 |---|---|---|
 | V1 | README quoted C++ totals "7026 / 176.3"; the archived `cpp_vs_python.json` says **7096 / 176.9** (as does `validation_report.md` §2) | README corrected |
 | V2 | `docs/validation_report.md` §4 still reported the v1.1.0 suite (11/11, 60/60) | updated to 61/93/19/18 = 191 + the M2 V1-V7 suite |
-| V3 | `docs/model_spec.md` described v1.0 only: no `a_tf`, no `cpg_mode="moment"` (the default), no `sister_corr`, no `alpha` in the partitioning variance, `kappa` with the *same* threshold `K` instead of the complementary `1-K`, `dr = relax*overlap` instead of the dt-consistent relaxation, `tests/test_cerps.py 37 tests` | spec brought to v1.2.0, with the corrected complementary threshold and the measured boundary mismatch (5.9/12.6/19.4% for G=2/3/4) |
+| V3 | `docs/model_spec.md` described v1.0 only: no `a_tf`, no `cpg_mode="moment"` (the default), no `sister_corr`, no `alpha` in the partitioning variance, `kappa` with the *same* threshold `K` instead of the complementary `1-K`, `dr = relax*overlap` instead of the dt-consistent relaxation, `tests/test_cerps.py 37 tests` | spec brought to v1.2.0, with the corrected complementary threshold and the measured boundary mismatch (6.22/12.83/19.02% for G=2/3/4) |
 | V4 | `cerps_sbi/__init__.py` hard-coded `C:/Users/<name>/Downloads/CERPS_complete_package/...`, so the adapter imported on exactly one machine; `validate_against_cpp.py` hard-coded `/home/z/my-project/...` | env-var + relative resolution only, with an explicit `ImportError` explaining how to point at the kernel |
 | V5 | `tests/test_m2_generalisation.py` defines **no** `test_*` functions, so `pytest tests/` never ran the M2 layer and CI would have missed it entirely | 7 pytest wrappers added; `pytest tests/` now collects 69 cases |
 | V6 | no packaging metadata (`pip install -e .` impossible) and no CI | `pyproject.toml` added; the CI workflow is written out in `docs/verification_2026-10-23.md` §6 but cannot be committed by a PAT (§4b) |

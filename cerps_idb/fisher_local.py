@@ -55,7 +55,8 @@ def jacobian(fm, theta_true, suite=None, h=1e-3, n_seed=4,
 
 
 def fisher_identifiability(fm, theta_true, suite=None, weight=None, tol=1e-4,
-                           n_seed=4, prior_lb=None, prior_ub=None):
+                           n_seed=4, prior_lb=None, prior_ub=None,
+                           weight_is_std=False):
     """Return local Fisher diagnostics.
 
     ``identifiable`` flags parameters whose direction is resolved by the Fisher
@@ -66,6 +67,14 @@ def fisher_identifiability(fm, theta_true, suite=None, weight=None, tol=1e-4,
     parameter-space Fisher information (n_params x n_params). ``n_seed`` and the
     prior bounds are forwarded to ``jacobian`` for a robust, adaptive-step
     mean-response estimate on stochastic simulators.
+
+    ``weight`` is a vector of **precisions**, i.e. W = diag(weight) and the
+    Gaussian Fisher information is J^T diag(1/sigma^2) J.  If the caller has
+    standard deviations ``sd`` (for example ``summaries.pilot_weights``, which
+    returns 1/sd for distance standardisation), either pass ``1/sd**2`` or set
+    ``weight_is_std=True`` so that the weights are squared here.  The distinction
+    is not cosmetic: using 1/sd in place of 1/sd**2 halves the exponent of the
+    noise scale and can change the reported rank.
     """
     J = jacobian(fm, theta_true, suite=suite, n_seed=n_seed,
                  prior_lb=prior_lb, prior_ub=prior_ub)
@@ -74,6 +83,8 @@ def fisher_identifiability(fm, theta_true, suite=None, weight=None, tol=1e-4,
         w = np.asarray(weight, dtype=float).ravel()
         if w.size != n_s:
             raise ValueError(f"weight length {w.size} != n_summary {n_s}")
+        if weight_is_std:
+            w = w * w
         W = np.diag(w)
     else:
         W = np.eye(n_s)

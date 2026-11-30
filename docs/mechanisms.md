@@ -43,7 +43,7 @@
 
 | 参数 | 位置 | 默认 | 取值 | 依赖/互斥 | 文献依据 | 预期效应方向 `[推断]` | 正交性风险 | 验证 |
 |---|---|---|---|---|---|---|---|---|
-| `regulation` | `GRNConfig.regulation` | `"product"` | product\|additive | — | product：Duddu 2026（J R Soc Interface 23:20251065 式4.5）逐项同构；additive：HSL2024 | G=2 时两式**严格全等**；G≥3 时拓扑不同（product→**单高主导 `[确证]`**，additive→对称）| **⚠️ G≥3 时两种组合给出不同稳态，不可混用对比**；product 单高主导已为 3-基因扫描实证（docs/multigene_attractors.md：单高~93%）| ✅ |
+| `regulation` | `GRNConfig.regulation` | `"product"` | product\|additive | — | product：Duddu 2026（J R Soc Interface 23:20251065 式4.5）逐项同构；additive：HSL2024 | G=2、full mutual repression 且 `b_base=1` 时两式**严格全等**；`b_base≠1` 或存在 `B_ij=0` 时即便 G=2 也不同；G≥3 时拓扑不同（product→**单高主导 `[确证]`**，additive→对称）| **⚠️ G≥3 或 b_base≠1 时两种组合给出不同稳态，不可混用对比**；product 单高主导已为 3-基因扫描实证（docs/multigene_attractors.md：单高~93%）| ✅ |
 | `b_rep` | `GRNConfig.b_rep` | `()` = 全互抑 | 矩阵 | 默认全互抑；自定义边 | — | 抑制强度↑ → 靶基因压低 | 与 `s_self` 协同 | ✅ |
 | `s_self` | `GRNConfig.s_self` | `(0.5,0.5)` | 每基因阈值 | — | HSL2024 式(1) | 阈值↑ → 更难触发表达 | **⚠️ 交叉项阈值用靶基因 `s[j]`（已修）；s1≠s2 时 legacy 精确退化式(1)，可复现论文图10** | ✅ |
 | `c_act` | `GRNConfig.c_act` | `()` | 矩阵 | 与 `b_rep` 并存 | — | 激活边↑ → 靶基因升 | 与 `b_rep` 反向 | ✅ |
